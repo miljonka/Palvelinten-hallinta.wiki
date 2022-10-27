@@ -1,4 +1,4 @@
-**x)** Lue ja tiivistä
+**x)** Lue ja tiivistä (Tässä x-alakohdassa pelkkä luku / katselu / kuuntelu riittää, ei tarvitse tehdä testejä tietokoneella. Muutama ranskalainen viiva per artikkeli riittää)
 
 **[Karvinen 2020: Command Line Basics Revisited](https://terokarvinen.com/2020/command-line-basics-revisited/)**
 - artikkeli sisältää paljon hyödyllisiä komentoja, joita voi käyttää Linuxin komentorivillä.
