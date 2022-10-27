@@ -8,7 +8,7 @@
 - artikkelissa on ohjeet, joilla voidaan määrittää tietokoneisiin halutut palvelut ja toiminnot Masterin ohjeistuksilla Orjille.
 - sisältää linkin Salt Quickstart artikkeliin, jossa on ohjeet ja komennot Mestarin ja Orjan asennukseen.
 
-*[Karvinen 2006: Raportin kirjoittaminen](https://terokarvinen.com/2006/raportin-kirjoittaminen-4/?fromSearch=raportin%20kirjoittaminen)**
+**[Karvinen 2006: Raportin kirjoittaminen](https://terokarvinen.com/2006/raportin-kirjoittaminen-4/?fromSearch=raportin%20kirjoittaminen)**
 - artikkelissa on ohjeita raportin kirjoittamista varten, kun testataan tietokoneella jotakin.
 - esimerkkejä hyvistä käytänteistä ja vaatimuksista.
 - esimerkkejä pahoista mokista.
