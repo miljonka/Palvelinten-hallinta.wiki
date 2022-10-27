@@ -28,8 +28,8 @@ Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa pa
 
 `ls /tmp/`
 
+![d8077808f95ae7b66395b992e6873596](https://user-images.githubusercontent.com/112076418/198300786-f2e3aa6f-5be0-4618-abba-97bf73c1fa07.png)
 
-![f015ed8bf8928b76d65549e6881bc9d6](https://user-images.githubusercontent.com/112076418/198299612-2d346636-e8d8-4c9f-8584-d8cdbd48e419.png)
 
 **b)** Tee sailtille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)
 
