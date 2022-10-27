@@ -59,9 +59,10 @@ Lisäsin koodin siis samaan tiedostoon aikaisemman kanssa.
 ![2527ab6f787b97d5d1f915772a18ef7b](https://user-images.githubusercontent.com/112076418/198417008-002d4553-5cfd-4421-ac5c-67f2eac4fe29.png)
 
 Testasin toimivuutta taas `sudo salt-call --local state.apply hello` komennolla.
+
 ![df6d360d24138fe81d17935cd8d5f1dd - Copy](https://user-images.githubusercontent.com/112076418/198417222-b62e844b-4a22-4544-9eb1-69b7cc86336c.png)
 
-Kokeilin onnistuiku asennus avaamalla pelin komennolla `nudoku`
+Kokeilin onnistuiko asennus avaamalla pelin komennolla `nudoku`
 
 ![nudoku1](https://user-images.githubusercontent.com/112076418/198417446-db515c68-83ab-4199-9783-2a43b36872d6.png)
 
