@@ -41,6 +41,7 @@ Tämän jälkeen lisäsin tiedostoon koodia.
 ![66df8351aa6ea689f9f620f628cdbd9b](https://user-images.githubusercontent.com/112076418/198415460-da590dbe-cd71-4efb-904d-395e68d43a93.png)
 
 Testasin toimiiko koodi vai tuleeko erroreita komennolla:
+
 `sudo salt-call --local state.apply hello`
 
 ![oo](https://user-images.githubusercontent.com/112076418/198416306-9508a005-9bc8-4925-b77b-59e8a6655356.png)
