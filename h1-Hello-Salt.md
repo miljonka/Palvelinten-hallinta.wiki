@@ -49,9 +49,9 @@ Testasin toimiiko koodi vai tuleeko erroreita komennolla:
 
 Toimii, uusi tiedosto luotu!
 
-**d)**Kerää tietoa koneesta saltin avulla (grains.items)
+**d)** Kerää tietoa koneesta saltin avulla (grains.items)
 
-`sudo salt-call --local grains.items | less` komennolla voidaan selata koneen tietoja
+`sudo salt-call --local grains.items | less` komennolla pystin selata koneen tietoja
 
 ![grains](https://user-images.githubusercontent.com/112076418/198416457-a2e0d194-feb7-4726-a6b5-487fbd088811.png)
 
