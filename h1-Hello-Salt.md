@@ -5,7 +5,7 @@ x)
 - komennot on avattu selityksillä ja esimerkeillä.
 
 **Karvinen 2018: Salt States - I Want My Computers Like This**
-- artikkelissa on ohjeet, joilla voidaan määrittää halutut palvelut ja toiminnot koneille Masterin ohjeistuksilla Orjille.
+- artikkelissa on ohjeet, joilla voidaan määrittää tietokoneisiin halutut palvelut ja toiminnot Masterin ohjeistuksilla Orjille.
 - sisältää linkin Salt Quickstart artikkeliin, jossa on ohjeet ja komennot Mestarin ja Orjan asennukseen.
 
 **Karvinen 2006: Raportin kirjoittaminen**
