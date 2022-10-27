@@ -13,9 +13,10 @@ x) Lue ja tiivistä
 - esimerkkejä hyvistä käytänteistä ja vaatimuksista.
 - esimerkkejä pahoista mokista.
 
-a) Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)
+**a)** Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)
 
 Aloitin harjoituksen tekemisen omalla koneella VirtualBoxin kautta Ubuntu Serverillä (22.04.1)
+
 
 Tiedoston tekeminen onnistui komennolla:
 
