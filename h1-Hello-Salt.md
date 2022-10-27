@@ -35,7 +35,9 @@ Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa pa
 
 Lisäsin /srv/salt polkuun kansion `hello` ja sinne tiedoston init.sls
 Tämän jälkeen lisäsin tiedostoon koodia.
+
 `sudoedit /srv/salt/hello/init.sls`
+
 ![66df8351aa6ea689f9f620f628cdbd9b](https://user-images.githubusercontent.com/112076418/198415460-da590dbe-cd71-4efb-904d-395e68d43a93.png)
 
 Testasin toimiiko koodi vai tuleeko erroreita komennolla:
