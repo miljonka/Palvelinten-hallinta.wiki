@@ -1,4 +1,4 @@
-x)
+x) Lue ja tiivistä
 
 **Karvinen 2020: Command Line Basics Revisited**
 - artikkeli sisältää paljon hyödyllisiä komentoja, joita voi käyttää Linuxin komentorivillä.
@@ -12,3 +12,12 @@ x)
 - artikkelissa on ohjeita raportin kirjoittamista varten, kun testataan tietokoneella jotakin.
 - esimerkkejä hyvistä käytänteistä ja vaatimuksista.
 - esimerkkejä pahoista mokista.
+
+a) Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)
+
+Aloitin harjoituksen tekemisen omalla koneella VirtualBoxin kautta Ubuntu Serverillä (22.04.1)
+
+Tiedoston tekeminen onnistui komennolla:
+`sudo salt-call --local state.single file.managed /tmp/miikawashere´
+
+![7501731294f00d7c15dab7772500f55e](https://user-images.githubusercontent.com/112076418/198297451-906fc720-5441-408e-a827-0e5a98cd7826.png)
