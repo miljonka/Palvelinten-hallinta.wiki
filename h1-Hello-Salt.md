@@ -23,3 +23,16 @@ Tiedoston tekeminen onnistui komennolla:
 `sudo salt-call --local state.single file.managed /tmp/miikawashere`
 
 ![7501731294f00d7c15dab7772500f55e](https://user-images.githubusercontent.com/112076418/198297451-906fc720-5441-408e-a827-0e5a98cd7826.png)
+
+Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa paikassa:
+
+`ls /tmp/`
+
+
+![f015ed8bf8928b76d65549e6881bc9d6](https://user-images.githubusercontent.com/112076418/198299612-2d346636-e8d8-4c9f-8584-d8cdbd48e419.png)
+
+**b)** Tee sailtille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)
+
+
+
+
