@@ -34,6 +34,7 @@ Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa pa
 **b)** Tee saltille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)
 
 Lisäsin /srv/salt polkuun kansion `hello` ja sinne tiedoston init.sls
+
 Tämän jälkeen lisäsin tiedostoon koodia.
 
 `sudoedit /srv/salt/hello/init.sls`
