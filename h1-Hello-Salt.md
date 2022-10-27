@@ -1,4 +1,4 @@
-x) Lue ja tiivistä
+**x)** Lue ja tiivistä
 
 **Karvinen 2020: Command Line Basics Revisited**
 - artikkeli sisältää paljon hyödyllisiä komentoja, joita voi käyttää Linuxin komentorivillä.
@@ -36,3 +36,4 @@ Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa pa
 
 
 
+sudo
