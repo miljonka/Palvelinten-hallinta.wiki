@@ -1,14 +1,14 @@
 **x)** Lue ja tiivistä (Tässä x-alakohdassa pelkkä luku / katselu / kuuntelu riittää, ei tarvitse tehdä testejä tietokoneella. Muutama ranskalainen viiva per artikkeli riittää)
 
-**[Karvinen 2020: Command Line Basics Revisited](https://terokarvinen.com/2020/command-line-basics-revisited/)**
+[Karvinen 2020: Command Line Basics Revisited](https://terokarvinen.com/2020/command-line-basics-revisited/)
 - artikkeli sisältää paljon hyödyllisiä komentoja, joita voi käyttää Linuxin komentorivillä.
 - komennot on avattu selityksillä ja esimerkeillä.
 
-**[Karvinen 2018: Salt States – I Want My Computers Like This](https://terokarvinen.com/2018/salt-states-i-want-my-computers-like-this/)**
+[Karvinen 2018: Salt States – I Want My Computers Like This](https://terokarvinen.com/2018/salt-states-i-want-my-computers-like-this/)
 - artikkelissa on ohjeet, joilla voidaan määrittää tietokoneisiin halutut palvelut ja toiminnot Masterin ohjeistuksilla Orjille.
 - sisältää linkin Salt Quickstart artikkeliin, jossa on ohjeet ja komennot Mestarin ja Orjan asennukseen.
 
-**[Karvinen 2006: Raportin kirjoittaminen](https://terokarvinen.com/2006/raportin-kirjoittaminen-4/?fromSearch=raportin%20kirjoittaminen)**
+[Karvinen 2006: Raportin kirjoittaminen](https://terokarvinen.com/2006/raportin-kirjoittaminen-4/?fromSearch=raportin%20kirjoittaminen)
 - artikkelissa on ohjeita raportin kirjoittamista varten, kun testataan tietokoneella jotakin.
 - esimerkkejä hyvistä käytänteistä ja vaatimuksista.
 - esimerkkejä pahoista mokista.
