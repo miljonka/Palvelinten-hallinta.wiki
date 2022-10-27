@@ -1,3 +1,4 @@
+z)
 **Karvinen 2020: Command Line Basics Revisited**
 - artikkeli sisältää paljon hyödyllisiä komentoja, joita voi käyttää Linuxin komentorivillä.
 - komennot on avattu selityksillä ja esimerkeillä.
