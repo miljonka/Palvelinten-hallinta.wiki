@@ -33,7 +33,37 @@ Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa pa
 
 **b)** Tee saltille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)
 
+Lisäsin /srv/salt polkuun kansion `hello` ja sinne tiedoston init.sls
+Tämän jälkeen lisäsin tiedostoon koodia.
+`sudoedit /srv/salt/hello/init.sls`
+![66df8351aa6ea689f9f620f628cdbd9b](https://user-images.githubusercontent.com/112076418/198415460-da590dbe-cd71-4efb-904d-395e68d43a93.png)
 
+Testasin toimiiko koodi vai tuleeko erroreita komennolla:
+`sudo salt-call --local state.apply hello`
 
+![oo](https://user-images.githubusercontent.com/112076418/198416306-9508a005-9bc8-4925-b77b-59e8a6655356.png)
+Toimii !
 
-sudo
+**d)**Kerää tietoa koneesta saltin avulla (grains.items)
+
+`sudo salt-call --local grains.items | less` komennolla voidaan selata koneen tietoja
+
+![grains](https://user-images.githubusercontent.com/112076418/198416457-a2e0d194-feb7-4726-a6b5-487fbd088811.png)
+
+**e)** Kokeile jotain toista tilaa kuin file.managed.
+
+Kokeilin tilaa `pkg.installed` ja tarkoituksena oli asentaa nudoku peli samassa yhteydessä kun lisätään helloworld tiedosto.
+Lisäsin koodin siis samaan tiedostoon aikaisemman kanssa.
+`sudoedit /srv/salt/hello/init.sls`
+
+![2527ab6f787b97d5d1f915772a18ef7b](https://user-images.githubusercontent.com/112076418/198417008-002d4553-5cfd-4421-ac5c-67f2eac4fe29.png)
+
+Testasin toimivuutta taas `sudo salt-call --local state.apply hello` komennolla.
+![df6d360d24138fe81d17935cd8d5f1dd - Copy](https://user-images.githubusercontent.com/112076418/198417222-b62e844b-4a22-4544-9eb1-69b7cc86336c.png)
+
+Kokeilin onnistuiku asennus avaamalla pelin komennolla `nudoku`
+
+![nudoku1](https://user-images.githubusercontent.com/112076418/198417446-db515c68-83ab-4199-9783-2a43b36872d6.png)
+
+Toimii!!
+
