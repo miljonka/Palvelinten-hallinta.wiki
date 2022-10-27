@@ -10,8 +10,8 @@
 
 [Karvinen 2006: Raportin kirjoittaminen](https://terokarvinen.com/2006/raportin-kirjoittaminen-4/?fromSearch=raportin%20kirjoittaminen)
 - artikkelissa on ohjeita raportin kirjoittamista varten, kun testataan tietokoneella jotakin.
-- esimerkkejä hyvistä käytänteistä ja vaatimuksista.
-- esimerkkejä pahoista mokista.
+- esimerkkejä hyvistä käytänteistä ja vaatimuksista, sekä pahimmista mokista.
+
 
 **a)** Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)
 
