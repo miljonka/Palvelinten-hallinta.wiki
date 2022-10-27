@@ -46,7 +46,8 @@ Testasin toimiiko koodi vai tuleeko erroreita komennolla:
 `sudo salt-call --local state.apply hello`
 
 ![oo](https://user-images.githubusercontent.com/112076418/198416306-9508a005-9bc8-4925-b77b-59e8a6655356.png)
-Toimii !
+
+Toimii, uusi tiedosto luotu!
 
 **d)**Kerää tietoa koneesta saltin avulla (grains.items)
 
