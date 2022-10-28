@@ -16,7 +16,7 @@
 ****a)** Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)**
 
 Aloitin harjoitusten tekemisen omalla koneella VirtualBoxin kautta Ubuntu Serverillä (22.04.1).
-Lähdin harjoitusten tekoon Tero Karvisen ensimmäisen opetuskerran pohjalta.
+Lähdin harjoitusten tekoon Tero Karvisen ensimmäisen Palvelinten hallinta -opetuskerran pohjalta.
 
 
 Tiedoston tekeminen onnistui komennolla:
