@@ -58,7 +58,7 @@ Uusi tiedosto luotu. Tarkistin vielä, että se löytyi sieltä mistä kuuluikin
 
 ![grains](https://user-images.githubusercontent.com/112076418/198416457-a2e0d194-feb7-4726-a6b5-487fbd088811.png)
 
-**e)** Kokeile jotain toista tilaa kuin file.managed.
+****e)** Kokeile jotain toista tilaa kuin file.managed.**
 
 Halusin kokeilla tilaa `pkg.installed` ja tarkoituksena oli asentaa nudoku peli samassa yhteydessä kun lisätään helloworld tiedosto.
 Apua oikean koodin löytämiseen sain sys.state_doc tiedostosta komennolla: `sudo salt-call --local sys.state_doc pkg.installed|less`
