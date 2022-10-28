@@ -15,8 +15,7 @@
 
 **a)** Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)
 
-Aloitin harjoituksen tekemisen omalla koneella VirtualBoxin kautta Ubuntu Serverillä (22.04.1)
-
+Aloitin harjoitusten tekemisen omalla koneella VirtualBoxin kautta Ubuntu Serverillä (22.04.1)
 
 Tiedoston tekeminen onnistui komennolla:
 
@@ -77,9 +76,8 @@ Toimii!!
 
 ### Lähteet
 
-Karvinen, Tero. 2018: Salt States – I Want My Computers Like This. https://terokarvinen.com/2018/salt-states-i-want-my-computers-like-this/
-SaltStack
-
+Karvinen, Tero: Ensimmäinen oppitunti 2022-10-28, Palvelinten hallinta -kurssi
+Karvinen, Tero 2018: Salt States – I Want My Computers Like This: https://terokarvinen.com/2018/salt-states-i-want-my-computers-like-this/
 
 
 
