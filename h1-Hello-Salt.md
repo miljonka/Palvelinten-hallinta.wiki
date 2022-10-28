@@ -82,6 +82,7 @@ Hyvin pelittää
 ### Lähteet
 
 Karvinen, Tero: Ensimmäinen oppitunti 2022-10-28, Palvelinten hallinta -kurssi
+
 Karvinen, Tero 2018: Salt States – I Want My Computers Like This: https://terokarvinen.com/2018/salt-states-i-want-my-computers-like-this/
 
 
