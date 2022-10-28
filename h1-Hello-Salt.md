@@ -72,7 +72,7 @@ Varmistin vielä, että onnistuiko asennus avaamalla pelin komennolla `nudoku`
 
 ![nudoku1](https://user-images.githubusercontent.com/112076418/198417446-db515c68-83ab-4199-9783-2a43b36872d6.png)
 
-Toimii!!
+Hyvin pelittää
 
 ### Lähteet
 
