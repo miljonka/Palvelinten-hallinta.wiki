@@ -57,8 +57,10 @@ Toimii, uusi tiedosto luotu!
 
 **e)** Kokeile jotain toista tilaa kuin file.managed.
 
-Kokeilin tilaa `pkg.installed` ja tarkoituksena oli asentaa nudoku peli samassa yhteydessä kun lisätään helloworld tiedosto.
-Lisäsin koodin siis samaan tiedostoon aikaisemman kanssa.
+Halusin kokeilla tilaa `pkg.installed` ja tarkoituksena oli asentaa nudoku peli samassa yhteydessä kun lisätään helloworld tiedosto.
+Apua oikean koodin löytämiseen sain sys.state_doc tiedostosta komennolla: `sudo salt-call --local sys.state_doc pkg.installed|less`
+
+Lisäsin koodin samaan tiedostoon aikaisemman kanssa.
 `sudoedit /srv/salt/hello/init.sls`
 
 ![2527ab6f787b97d5d1f915772a18ef7b](https://user-images.githubusercontent.com/112076418/198417008-002d4553-5cfd-4421-ac5c-67f2eac4fe29.png)
@@ -67,9 +69,17 @@ Testasin toimivuutta taas `sudo salt-call --local state.apply hello` komennolla.
 
 ![df6d360d24138fe81d17935cd8d5f1dd - Copy](https://user-images.githubusercontent.com/112076418/198417222-b62e844b-4a22-4544-9eb1-69b7cc86336c.png)
 
-Kokeilin onnistuiko asennus avaamalla pelin komennolla `nudoku`
+Varmistin vielä, että onnistuiko asennus avaamalla pelin komennolla `nudoku`
 
 ![nudoku1](https://user-images.githubusercontent.com/112076418/198417446-db515c68-83ab-4199-9783-2a43b36872d6.png)
 
 Toimii!!
+
+### Lähteet
+
+Karvinen, Tero. 2018: Salt States – I Want My Computers Like This. https://terokarvinen.com/2018/salt-states-i-want-my-computers-like-this/
+SaltStack
+
+
+
 
