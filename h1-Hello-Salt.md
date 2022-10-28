@@ -13,7 +13,7 @@
 - esimerkkejä hyvistä käytänteistä ja vaatimuksista, sekä pahimmista mokista.
 
 
-**a)** Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)
+****a)** Tee Saltilla tiedosto yksittäisellä komentorivillä (state.single)**
 
 Aloitin harjoitusten tekemisen omalla koneella VirtualBoxin kautta Ubuntu Serverillä (22.04.1)
 Lähdin harjoitusten tekoon Tero Karvisen ensimmäisen opetuskerran pohjalta.
@@ -31,7 +31,7 @@ Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa pa
 ![d8077808f95ae7b66395b992e6873596](https://user-images.githubusercontent.com/112076418/198300786-f2e3aa6f-5be0-4618-abba-97bf73c1fa07.png)
 
 
-**b)** Tee saltille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)
+****b)** Tee saltille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)**
 
 Lisäsin /srv/salt polkuun kansion `hello` ja sinne tiedoston init.sls
 
@@ -52,7 +52,7 @@ Uusi tiedosto luotu!
 ![toimi1i](https://user-images.githubusercontent.com/112076418/198421097-12bcf5c4-bc99-4fe3-ae09-51d09f46a449.png)
 
 
-**d)** Kerää tietoa koneesta saltin avulla (grains.items)
+****d)** Kerää tietoa koneesta saltin avulla (grains.items)**
 
 `sudo salt-call --local grains.items | less` komennolla pystyin selata koneen tietoja
 
