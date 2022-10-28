@@ -47,7 +47,7 @@ Testasin toimiiko koodi vai tuleeko erroreita komennolla:
 
 ![oo](https://user-images.githubusercontent.com/112076418/198416306-9508a005-9bc8-4925-b77b-59e8a6655356.png)
 
-Uusi tiedosto luotu!
+Uusi tiedosto luotu. Tarkistin vielä, että se löytyi sieltä mistä kuuluikin.
 
 ![toimi1i](https://user-images.githubusercontent.com/112076418/198421097-12bcf5c4-bc99-4fe3-ae09-51d09f46a449.png)
 
