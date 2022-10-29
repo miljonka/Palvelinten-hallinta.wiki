@@ -23,13 +23,13 @@ Tiedoston tekeminen onnistui komennolla:
 
 `sudo salt-call --local state.single file.managed /tmp/miikawashere`
 
-![7501731294f00d7c15dab7772500f55e](https://user-images.githubusercontent.com/112076418/198297451-906fc720-5441-408e-a827-0e5a98cd7826.png)
+![1](https://user-images.githubusercontent.com/112076418/198856619-84d83d24-98bb-4e3d-97f1-a322a574ce6a.png)
 
 Tarkistin vielä, että tiedosto oli varmasti luotu, ja että se oli oikeassa paikassa:
 
 `ls /tmp/`
 
-![d8077808f95ae7b66395b992e6873596](https://user-images.githubusercontent.com/112076418/198300786-f2e3aa6f-5be0-4618-abba-97bf73c1fa07.png)
+![2](https://user-images.githubusercontent.com/112076418/198856629-ff04c4d6-00de-44ee-8698-010667c88a44.png)
 
 
 ### b) Tee saltille idempotentti, infra koodina hei maailma (siis tiedostosta, /srv/salt/foo.sls)
@@ -40,7 +40,7 @@ Tämän jälkeen lisäsin tiedostoon koodia.
 
 `sudoedit /srv/salt/hello/init.sls`
 
-![66df8351aa6ea689f9f620f628cdbd9b](https://user-images.githubusercontent.com/112076418/198415460-da590dbe-cd71-4efb-904d-395e68d43a93.png)
+![3](https://user-images.githubusercontent.com/112076418/198856633-8b67a91b-fa01-4bf8-94b2-61eb4a19961c.png)
 
 Testasin toimiiko koodi vai tuleeko erroreita komennolla:
 
@@ -57,7 +57,7 @@ Uusi tiedosto luotu. Tarkistin vielä, että se löytyi sieltä mistä kuuluikin
 
 `sudo salt-call --local grains.items | less` komennolla pystyin selata koneen tietoja
 
-![grains](https://user-images.githubusercontent.com/112076418/198416457-a2e0d194-feb7-4726-a6b5-487fbd088811.png)
+![grains](https://user-images.githubusercontent.com/112076418/198856644-e46ff123-ae88-4f2b-8013-d0338ceda229.png)
 
 ### e) Kokeile jotain toista tilaa kuin file.managed.
 
@@ -71,11 +71,11 @@ Lisäsin koodin samaan tiedostoon aikaisemman kanssa.
 
 Testasin toimivuutta taas `sudo salt-call --local state.apply hello` komennolla.
 
-![df6d360d24138fe81d17935cd8d5f1dd - Copy](https://user-images.githubusercontent.com/112076418/198417222-b62e844b-4a22-4544-9eb1-69b7cc86336c.png)
+![7](https://user-images.githubusercontent.com/112076418/198856656-df47c64e-98e3-4c8e-9b28-7b691a04d053.png)
 
 Varmistin vielä, että onnistuiko asennus avaamalla pelin komennolla `nudoku`
 
-![nudoku1](https://user-images.githubusercontent.com/112076418/198417446-db515c68-83ab-4199-9783-2a43b36872d6.png)
+![nudoku1](https://user-images.githubusercontent.com/112076418/198856658-89012e5b-054f-4cf7-8a2b-62324dded255.png)
 
 Hyvin pelittää
 
