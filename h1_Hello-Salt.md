@@ -65,9 +65,11 @@ Halusin kokeilla tilaa `pkg.installed` ja tarkoituksena oli asentaa nudoku peli 
 Apua oikean koodin löytämiseen sain sys.state_doc tiedostosta komennolla: `sudo salt-call --local sys.state_doc pkg.installed|less`
 
 Lisäsin koodin samaan tiedostoon aikaisemman kanssa.
+
 `sudoedit /srv/salt/hello/init.sls`
 
-![2527ab6f787b97d5d1f915772a18ef7b](https://user-images.githubusercontent.com/112076418/198417008-002d4553-5cfd-4421-ac5c-67f2eac4fe29.png)
+![8](https://user-images.githubusercontent.com/112076418/198856747-1ff75448-d1ec-4c89-a54d-a04089296d11.png)
+
 
 Testasin toimivuutta taas `sudo salt-call --local state.apply hello` komennolla.
 
