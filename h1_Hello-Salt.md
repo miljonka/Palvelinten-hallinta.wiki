@@ -73,7 +73,7 @@ Lisäsin koodin samaan tiedostoon aikaisemman kanssa.
 
 Testasin toimivuutta taas `sudo salt-call --local state.apply hello` komennolla.
 
-![7](https://user-images.githubusercontent.com/112076418/198856656-df47c64e-98e3-4c8e-9b28-7b691a04d053.png)
+![13](https://user-images.githubusercontent.com/112076418/198856793-82153d70-2a95-4ebd-8fc1-2fdaf01fb367.png)
 
 Varmistin vielä, että onnistuiko asennus avaamalla pelin komennolla `nudoku`
 
