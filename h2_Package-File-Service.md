@@ -168,6 +168,8 @@ Ja Ubuntu Desktopilta näkymä:
 
 ### b) Asenna Salt herra-orja niin, että molemmat ovat samalla koneella. Voit tehdä ne esimerkiksi uudelle virtuaalikoneelle, niin pääset kokeilemaan puhtaalta pöydältä.
 
+Ohjeet asennukseen löytyivät Teron [Salt Quickstart – Salt Stack Master and Slave on Ubuntu Linux](https://terokarvinen.com/2018/salt-quickstart-salt-stack-master-and-slave-on-ubuntu-linux/index.html) artikkelista
+
 Herra-Orjan asennus onnistui komennolla: `sudo apt-get -y install salt-master salt-minion`
 
 
@@ -217,3 +219,8 @@ Debuggaus ehdotti toiseksiviimeisellä rivillä tätä ja sisälöä kun katsoi 
 
 
 ![ouraid](https://user-images.githubusercontent.com/112076418/200199138-5e6a0c22-f573-4351-a8f3-769b913381a2.png)
+
+### Lähteet
+
+Karvinen, Tero: Toinen opetuskerta 2022-11-03, Palvelinten hallinta -kurssi
+Karvinen, Tero Salt Quickstart – Salt Stack Master and Slave on Ubuntu Linux
