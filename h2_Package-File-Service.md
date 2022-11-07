@@ -222,5 +222,5 @@ Debuggaus ehdotti toiseksiviimeisellä rivillä tätä ja sisälöä kun katsoi 
 
 ### Lähteet
 
-Karvinen, Tero: Toinen opetuskerta 2022-11-03, Palvelinten hallinta -kurssi
+Karvinen, Tero: Toinen opetuskerta 2022-11-03, Palvelinten hallinta -kurssi <br>
 Karvinen, Tero Salt Quickstart – Salt Stack Master and Slave on Ubuntu Linux
