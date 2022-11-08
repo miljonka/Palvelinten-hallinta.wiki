@@ -109,7 +109,7 @@ Sen jälkeen lisäsin init.sls tiedoston.
 
 `sudoedit /srv/salt/apache/init.sls`
 
-Lisäsin tiedostoon seuraavat asetukset tunnilta saadun kuvakaappauksen mukaan, sekä käskyn luoda kotihakemistoon public_html kansio ja sinne sivu index.html, jossa teksti "Hei maailma":
+Lisäsin tiedostoon seuraavat asetukset alla olevan tunnilta saadun kuvakaappauksen mukaan, sekä käskyn luoda kotihakemistoon public_html kansio ja sinne sivu index.html, jossa teksti "Hei maailma":
 
 ![asetukset](https://user-images.githubusercontent.com/112076418/200199053-6b0161c0-02b2-4614-aad5-aede9cbb33ed.png)
 
