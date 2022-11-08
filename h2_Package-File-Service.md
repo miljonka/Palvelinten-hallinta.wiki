@@ -91,7 +91,7 @@ Aloitin poistamalla apachen, sekä vanhat testit.
 
 `sudo apt-get purge apache2` <br>
 `sudo rm -r /var/www//html/index.html` <br>
-`sudo rm -r public.html` <br>
+`sudo rm -r public_html` <br>
 
 Testasin, että poistaminen varmasti onnistui:
 
@@ -148,9 +148,9 @@ Kokeilin vielä pysäyttää apachen ja katsoa meneekö se takaisin päälle:
 
 Kaikki toimi niinkuin piti, joten tein vielä viimeisen testin, jossa poistin taas apachen, sekä vanhat testit:
 
-`sudo apt-get purge apache2`
-`sudo rm -r /var/www/html/index.html`
-`sudo rm -r public.html`
+`sudo apt-get purge apache2` <br>
+`sudo rm -r /var/www/html/index.html` <br>
+`sudo rm -r public_html` <br>
 
 Ajoin komennon: `sudo salt-call --local state.apply apache` 
 Ja tuloksena oli onnistunut tila: 
