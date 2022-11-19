@@ -1,15 +1,14 @@
-Lähdin seuraavien harjoitusten tekemiseen Tero Karvisen 17.11.2022 pidetyn Palvelinten hallinta -oppitunnin pohjalta. Apuna muistiinpanot ja aiemmin tunnilla tehdyt tehtävät. Harjoituksissa käytin VirtualBoxin kautta Ubuntu Desktoppia(22.04.1 LTS) ja Ubuntu Serveriä(22.04.1 LTS). Tehtävissä Ubuntu Server toimi Masterina ja Ubuntu Desktop Orjana.
+Lähdin seuraavien harjoitusten tekemiseen Tero Karvisen 17.11.2022 pidetyn Palvelinten hallinta -oppitunnin pohjalta. Apuna muistiinpanot ja aiemmin tunnilla tehdyt tehtävät. Harjoituksissa käytin VirtualBoxin kautta Ubuntu Desktoppia(22.04.1 LTS) ja Ubuntu Serveriä(22.04.1 LTS). Tehtävissä Ubuntu Server toimi Masterina ja Ubuntu Desktop Orjana, joka on aikaisemmin jo konfiguroitu.
 
 ### a) Hei komento! Tee järjestelmään uusi "hei maailma" -komento ja asenna se orjille Saltilla. Liitä raporttiisi orjan 'ls -l /usr/local/bin/' tulosteesta ainakin se rivi, jolla näkyy uuden komentotiedostosi oikeudet. 
 
-Lähdin tekemään tehtävää sillä ajatuksella, että luon ensin komennon, joka tulostaa tekstin "hei maailma" ja testaan paikallisesti, että se toimii ja sen jälkeen niin, että komennon voi syöttää mistä tahansa polusta. 
+Lähdin tekemään tehtävää sillä ajatuksella, että luon ensin komennon, joka tulostaa tekstin "hei maailma" ja testaan, että se toimii ja sen jälkeen niin, että komennon voi syöttää mistä tahansa polusta. Lopuksi kokeilen asentaa komennon kaikille orjille Saltin avulla.
 
 Aloitin luomalla kotihakemistooni kansion, jonne tulevaisuudessa laitan kaikki tekemäni komennot. Lisäsin kansioon uuden hei.sh tiedoston ja sinne sisällön.
 ```bash
 miika@UbuntuServer:~$ mkdir komennot
 miika@UbuntuServer:~$ cd komennot
 miika@UbuntuServer:~/komennot$ nano hei.sh
-miika@UbuntuServer:~/komennot$ cat hei.sh
 #!/usr/bin/bash
 echo "Hei maailma"
 ```
@@ -153,14 +152,101 @@ Ei virheilmoituksia, joten testasin komennon `hei.sh` uudestaan orjalla (UbuntuD
 
 ![5](https://user-images.githubusercontent.com/112076418/202863053-3983aaea-db9b-4a6c-8944-5cfd70c836db.png)
 
--rwxr-xr-x  =  0755
-
-
-
-
+-rwxr-xr-x  =  0755. Kaikki ok!
 
 
 ### b) whatsup.sh. Tee järjestelmään uusi komento, joka kertoo ajankohtaisia tietoja; asenna se orjille. Vinkkejä: Voit näyttää valintasi mukaan esimerkiksi päivämäärää, säätä, tietoja koneesta, verkon tilanteesta...
+
+Tein tehtävän samalla periaatteella kuin edellisen a) tehtävän. Eli ensiksi tein uuden komento -tiedoston nimeltä `whatsup.sh` "komennot" -kansioon ja lisäsin sinne komennon, joka näyttää tämän hetkisen päivämäärän ja kellonajan. 
+
+```bash
+miika@UbuntuServer:~$ cd komennot/
+miika@UbuntuServer:~/komennot$ nano whatsup.sh
+#!/bin/bash
+echo "Moi, tämän hetkinen päivämäärä on:"
+date '+%F'
+echo "kello tällä hetkellä:"
+date '+%R'
+```
+
+Annoin edellisen tehtävän mukaan taas tiedostolle ajo-oikeudet komennolla: `chmod ugo+x whatsup.sh`. Tämän jälkeen kokeilin ajaa tiedoston komennolla: `./whatsup.sh`
+
+![6](https://user-images.githubusercontent.com/112076418/202866760-30645112-8bd6-4299-8417-769b753387f6.png)
+
+Nyt kun tiesin, että komento toimii, kokeilin suoraan asentaa komennon /usr/local/bin kansioon saltilla samanlailla kuin a) kohdassa.
+Kopioin whatsup.sh komennon /srv/salt/komennot/ kansioon.
+
+```bash
+miika@UbuntuServer:~/komennot$ sudo cp whatsup.sh /srv/salt/komennot/
+miika@UbuntuServer:~/komennot$ cd /srv/salt/komennot/
+miika@UbuntuServer:/srv/salt/komennot$ ls -l
+total 12
+-rwxr-xr-x 1 root root  35 Nov 19 18:16 hei.sh
+-rw-r--r-- 1 root root  95 Nov 19 18:29 init.sls
+-rwxr-xr-x 1 root root 117 Nov 19 20:57 whatsup.sh
+```
+Lisäsin init.sls tiedostoon aikaisemman komennon lisäksi whatsup.sh komennon oikeuksineen samanlailla kuin a) kohdassa. Tiedosto näytti nyt seuraavalta:
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ sudoedit init.sls
+miika@UbuntuServer:/srv/salt/komennot$ cat init.sls 
+/usr/local/bin/hei.sh:
+  file.managed:
+    - source: salt://komennot/hei.sh
+    - mode: '0755'
+
+/usr/local/bin/whatsup.sh:
+  file.managed:
+    - source: salt://komennot/whatsup.sh
+    - mode: '0755'
+```
+Nyt oletuksena oli, että kun "komennot" -tila ajetaan, syntyy käyttäjän /usr/local/bin kansioon komento `hei.sh` ja `whatsup.sh`. Tein testin ennen jälkeen komennon:
+
+![7](https://user-images.githubusercontent.com/112076418/202873153-3ce1ce95-799f-4ac0-b315-9166aac0e454.png)
+
+Kaikki ok, joten siirryin taas testaamaan toisella orjakoneella. Kokeilin syöttää orjakoneella (Ubuntu Desktop) komennon `whatsup.sh` ilman tulosta.
+
+![8](https://user-images.githubusercontent.com/112076418/202874187-51e46efb-91b3-40bd-966e-7fb195533a1f.png)
+
+ Sitten syötin komennon: `sudo salt '*' state.apply komennot` masterilla (Ubuntu Server) ja kokeilin uudestaan:
+
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ sudo salt '*' state.apply komennot
+UbuntuDesktop:
+----------
+          ID: /usr/local/bin/hei.sh
+    Function: file.managed
+      Result: True
+     Comment: File /usr/local/bin/hei.sh is in the correct state
+     Started: 00:27:33.991882
+    Duration: 52.957 ms
+     Changes:   
+----------
+          ID: /usr/local/bin/whatsup.sh
+    Function: file.managed
+      Result: True
+     Comment: File /usr/local/bin/whatsup.sh updated
+     Started: 00:27:34.045028
+    Duration: 20.792 ms
+     Changes:   
+              ----------
+              diff:
+                  New file
+              mode:
+                  0755
+Summary for UbuntuDesktop
+------------
+Succeeded: 2 (changed=1)
+Failed:    0
+------------
+Total states run:     2
+Total run time:  73.749 ms
+miika@UbuntuServer:/srv/salt/komennot$ 
+```
+
+![11](https://user-images.githubusercontent.com/112076418/202874784-6d744b88-746b-4bec-89c3-b14029f750a6.png)
+
+Homma toimi jälleen halutusti, jes!
+
 
 ### c) hello.py. Tee järjestelmään uusi komento Pythonilla ja asenna se orjille. Vinkkejä: Hei maailma riittää, mutta propellihatut saavat toki koodaillakin. Shebang on "#!/usr/bin/python3". Helpoin Python-komento on: print("Hei Tero!")
 
