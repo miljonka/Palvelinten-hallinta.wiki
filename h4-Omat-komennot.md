@@ -415,4 +415,34 @@ Sitten uudelleen testaus orjalla syöttämällä komennot:
 
 ![17](https://user-images.githubusercontent.com/112076418/202908036-92b3e68d-2579-4b8c-8dda-a6e69e1ab28a.png)
 
-Kaikki harjoitukset toimivat paikallisesti ajettuna, kuin myös toisella orjakoneella. Mahtavaa! Jatkossa on helppo vain lisätä uusi komento kansioon ja ajaa tila, niin komennot tulevat voimaan kaikilla orjilla. Kätevää.
+Kaikki harjoitukset toimivat paikallisesti ajettuna, kuin myös toisella orjakoneella. Jatkossa on helppo vain lisätä uusi komento kansioon ja ajaa tila, niin komennot tulevat voimaan kaikilla orjilla. Kätevää!
+
+### e) Intel. Etsi kolme loppuprojektia joltain vanhalta kurssitoteutukselta. Kuvaile projektit tiiviisti, viittaa ja linkitä alkuperäiseeen raporttin. Tässä alakohdassa ei tarvitse vielä kokeilla mitään koneella, vaan voit kuvailla niitä oheismateriaalin perusteella.
+
+Palvelinten hallinta - kevään 2021 "myllys" nimimerkin oma moduuli:
+
+[Steam, pelikauppa, jossa paljon digitaalisia rajoitusmenetelmiä (DRM)](https://myllys.wordpress.com/palvelinten-hallinta-harjoitus-7-oma-moduli-spring-2021/)
+
+Steam -alustan asennus saltin avulla kaikille orjille. Raportissa on step-by-step ohjeet ja vaiheet kuvattu miten tämä onnistuu.
+Loppujenlopuksi käyttäjän tarvitsee vain syöttää komento steam, ja steam asentuu. Projektin kulkua oli helppo seurata sen selkeyden ja kuvien takia. Ohjeet ja github linkit löytyvät kaikki raportista.
+
+Palvelinten hallinta - kevään 2021 "Justus-stack" nimimerkin oma moduuli:
+
+[Työpöytäohjelmia: Discord; Firefox asetuksineen, Blender asetuksineen](https://github.com/Justus-stack/h7_moduli/blob/main/report.md)
+
+Erilaisten työpöytäohjelmien asentaminen saltilla. Tila asentaa Discordin, Spotifyn, Firefoxin ja Blenderin. Firefoxiin ja Blenderiin liitetään konfiguraatiotiedostot, jotta ne asentuvat halutuilla asetuksilla. Projekti meni järjestelmällisesti eteenpäin ensin käsin asentamalla ja vasta sitten automatisoimalla. Helppolukuinen ja paljon kuvia.
+
+Palvelinten hallinta - kevään 2021 "Krister" nimimerkin oma moduuli:
+
+[Firefoxin lisäkkeet (Addons), Addblock Plus ja Bleachbit](https://krisunsetit.wordpress.com/2021/05/18/oma-moduli/)
+
+Adblockin asennus Firefoxiin, BleachBit siivioushojelman ja Thunderbird sähköpostisovelluksen asennus saltilla. Projektissa jonkin verran erroria ja virhetilanteita, eikä lopputulos kuulemma ollut haluttu tekijän mukaan, mutta koko prosessi oli hyvin raportoitu ja maaliin päästiin!
+
+
+e) Lukua, ei luottamusta. Kokeile yhtä kohdassa d-Intel löytämääsi modulia koneella. Tämä on infraa koodina, joten luottamusta ei tarvita. Voit lukea koodista, mitä olet ajamassa.
+
+
+Lähteet
+Tero Karvinen, Palvelinten hallinta https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews
+
+SaltStack https://docs.saltproject.io/en/latest/ref/states/all/salt.states.file.html
