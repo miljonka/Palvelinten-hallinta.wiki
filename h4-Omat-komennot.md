@@ -338,7 +338,7 @@ miika@UbuntuServer:/srv/salt/komennot$ sudo salt '*' state.apply komennot
 Summary for UbuntuDesktop
 ------------
 ```
-Kuva ennen ja jälkeen komennot tilan päivittämisestä:
+Kuva ennen ja jälkeen komennot tilan päivittämisestä (Ubuntu Desktop näkökulma):
 
 ![13](https://user-images.githubusercontent.com/112076418/202877970-1ed1806d-7108-41e1-bb12-5c2dd7a5c26d.png)
 
