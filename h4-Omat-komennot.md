@@ -2,7 +2,7 @@ Lähdin seuraavien harjoitusten tekemiseen Tero Karvisen 17.11.2022 pidetyn Palv
 
 ### a) Hei komento! Tee järjestelmään uusi "hei maailma" -komento ja asenna se orjille Saltilla. Liitä raporttiisi orjan 'ls -l /usr/local/bin/' tulosteesta ainakin se rivi, jolla näkyy uuden komentotiedostosi oikeudet. 
 
-Lähdin tekemään tehtävää sillä ajatuksella, että luon ensin komennon, joka tulostaa tekstin "hei maailma" ja testaan, että se toimii ja sen jälkeen niin, että komennon voi syöttää mistä tahansa polusta. Lopuksi kokeilen asentaa komennon kaikille orjille Saltin avulla.
+Lähdin tekemään a) tehtävää sillä ajatuksella, että luon ensin komennon, joka tulostaa tekstin "hei maailma" ja testaan, että se toimii ja sen jälkeen niin, että komennon voi syöttää mistä tahansa polusta. Lopuksi kokeilen asentaa komennon kaikille orjille Saltin avulla.
 
 Aloitin luomalla kotihakemistooni kansion, jonne tulevaisuudessa laitan kaikki tekemäni komennot. Lisäsin kansioon uuden hei.sh tiedoston ja sinne sisällön.
 ```bash
@@ -346,3 +346,73 @@ Kuva ennen ja jälkeen komennot tilan päivittämisestä (Ubuntu Desktop näkök
 
 
 ### d) Laiskaa skriptailua. Tee kansio, josta jokainen skripti kopioituu orjille.
+
+Komentoja alkoi tulla sen verta kovaa vauhtia, että komennoille olisi hyvä tehdä muutenkin oma kansio. Tarkoituksena oli tehdä kansio, jossa olevat komennot kopioituvat automaattisesti orjille ilman, että niitä tarvitsee määrittää erikseen init.sls tiedostoon kuten edellisissä tehtävissä. Eli aina kun "komennot" -tila ajetaan, niin kansiossa olevat komennot asentuvat suoraan /usr/local/bin kansioon.
+
+Aloitin luomalla kansion "komentokansio" /srv/salt/komennot/ sisälle.
+
+```bash
+miika@UbuntuServer:~$ cd /srv/salt/komennot
+miika@UbuntuServer:/srv/salt/komennot$ sudo mkdir komentokansio
+miika@UbuntuServer:/srv/salt/komennot$ ls
+hei.sh  hello.py  init.sls  komentokansio  whatsup.sh
+miika@UbuntuServer:/srv/salt/komennot$ 
+```
+Sitten siirsin aikaisemmin tehdyt komennot "hei.sh", "hello.py" ja "whatsup.sh" juuri tehtyyn komentokansioon komennolla: `sudo mv hei.sh hello.py whatsup.sh komentokansio`.
+
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ sudo mv hei.sh hello.py whatsup.sh komentokansio
+miika@UbuntuServer:/srv/salt/komennot$ ls
+init.sls  komentokansio
+miika@UbuntuServer:/srv/salt/komennot$ cd komentokansio/
+miika@UbuntuServer:/srv/salt/komennot/komentokansio$ ls
+hei.sh  hello.py  whatsup.sh
+miika@UbuntuServer:/srv/salt/komennot/komentokansio$ 
+```
+Tiedostot siirretty. Nyt täytyi vielä muuttaa init.sls tiedosto osoittamaan kyseistä kansiota. Menin takaisin /srv/salt/kommennot kansioon ja muokkasin init.sls sisältöä. Poistin aikaisemmat komennot init.sls tiedostosta ja nyt tiedosto näytti huomattavasti siistimmältä ja lyhyemmältä. Tiedostoon täytyi muuttaa "mode:" kohtaan "file_mode" ja file.managed kohtaan "file.recurse". Näin init.sls tiedosto luo /usr/local/bin kansioon kaikki komennot sille osoitetun kansion sisältä. Muistin tämän tunnilta, mutta ohjeita erilaisiin vaihtoehtoihin löytyi myös sivulta: [SaltStack](https://docs.saltproject.io/en/latest/ref/states/all/salt.states.file.html)
+```bash
+miika@UbuntuServer:/srv/salt/komennot/komentokansio$ cd ..
+miika@UbuntuServer:/srv/salt/komennot$ sudoedit init.sls 
+
+NANO:
+/usr/local/bin:
+  file.recurse:
+    - source: salt://komennot/komentokansio
+    - file_mode: '0755'
+```
+Sitten menin ja poistin kaikki vanhat komennot kansiosta /usr/local/bin ja ryhdyin testaamaan.
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ cd /usr/local/bin
+miika@UbuntuServer:/usr/local/bin$ sudo rm *
+miika@UbuntuServer:/usr/local/bin$ ls
+miika@UbuntuServer:/usr/local/bin$ 
+```
+
+Nyt kansio oli tyhjä ja testasin komentoja ennen ja jälkeen tilan ajamista.
+
+![14](https://user-images.githubusercontent.com/112076418/202907654-8028005a-c665-4d54-94fe-0c80a7e12df2.png)
+
+![15](https://user-images.githubusercontent.com/112076418/202907694-bae6f285-5f01-4fe0-8120-7787b1938986.png)
+
+Ja orjakoneella sama juttu. Ensin tiedostojen poisto orjalla(Ubuntu Desktop) ja testaaminen ja sitten tilan ajaminen masterilla(Ubuntu Server) ja uudelleen testaaminen:
+```bash
+miika@UbuntuDesktop:~$ cd /usr/local/bin
+miika@UbuntuDesktop:/usr/local/bin$ ls
+hei.sh  hello.py  whatsup.sh
+miika@UbuntuDesktop:/usr/local/bin$ sudo rm *
+miika@UbuntuDesktop:/usr/local/bin$ ls
+miika@UbuntuDesktop:/usr/local/bin$ 
+```
+
+![16](https://user-images.githubusercontent.com/112076418/202907930-fe56fcb8-6ed5-4057-b7e0-61b03a3dab03.png)
+
+Masterilla taas tilan ajaminen kaikille orjille:
+
+```bash
+miika@UbuntuServer:~$ sudo salt '*' state.apply komennot
+```
+Sitten uudelleen testaus orjalla syöttämällä komennot:
+
+![17](https://user-images.githubusercontent.com/112076418/202908036-92b3e68d-2579-4b8c-8dda-a6e69e1ab28a.png)
+
+Kaikki harjoitukset toimivat paikallisesti ajettuna, kuin myös toisella orjakoneella. Mahtavaa! Jatkossa on helppo vain lisätä uusi komento kansioon ja ajaa tila, niin komennot tulevat voimaan kaikilla orjilla. Kätevää.
