@@ -250,4 +250,99 @@ Homma toimi jälleen halutusti, jes!
 
 ### c) hello.py. Tee järjestelmään uusi komento Pythonilla ja asenna se orjille. Vinkkejä: Hei maailma riittää, mutta propellihatut saavat toki koodaillakin. Shebang on "#!/usr/bin/python3". Helpoin Python-komento on: print("Hei Tero!")
 
+Komentojen tekeminen alkaa jo sujua rutiininomaisen hyvin, joten aloitin tehtävän tekemisen luomalla uuden komentotiedoston suoraan /srv/salt/komennot -kansioon. Pythonkin oli aiemmilta kursseilta tuttu, joten päätin tehdä pientä koodia tiedostoon. Tiedoston ajaminen antaa ensin teksin "Hei maailma" ja sen jälkeen pyytää käyttäjää syöttämään haluamansa joulukuusen koon. Joulukuusen koko on yhtä monta riviä korkea kuin käyttäjä syöttää.
+
+
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ sudoedit hello.py
+
+NANO:
+#!/usr/bin/python3
+print("Hei maailma")
+
+koko = int(input("Syötä joulukuusen koko: "))
+merkki = "*"
+i = koko-1
+print("Tässä on sinulle joulukuusi\n")
+while koko > 0:  
+    print(" " * (koko-1) + merkki)
+    merkki += "**"
+    koko -= 1
+print(" " * i + "*")
+```
+Annoin tiedostolle ajo-oikeudet komennolla `sudo chmod ugo+x hello.py` ja testasin ajaa komentoa:
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ ./hello.py
+Hei maailma
+
+Syötä joulukuusen koko: 13
+Tässä on sinulle joulukuusi
+
+            *
+           ***
+          *****
+         *******
+        *********
+       ***********
+      *************
+     ***************
+    *****************
+   *******************
+  *********************
+ ***********************
+*************************
+            *
+```
+Tämän jälkeen muokkasin taas init.sls tiedostoa ja lisäsin komennon sinne oikeuksineen. Nyt tiedosto oli tämän näköinen:
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ sudoedit init.sls 
+
+NANO:
+/usr/local/bin/hei.sh:
+  file.managed:
+    - source: salt://komennot/hei.sh
+    - mode: '0755'
+
+/usr/local/bin/whatsup.sh:
+  file.managed:
+    - source: salt://komennot/whatsup.sh
+    - mode: '0755'
+
+/usr/local/bin/hello.py:
+  file.managed:
+    - source: salt://komennot/hello.py
+    - mode: '0755'
+```
+Ja taas testaamaan. Syötin ensin komennon `hello.py` ilman tulosta. Sen jälkeen komennon: `sudo salt-call --local state.apply komennot`
+ja homma rokkasi jälleen.
+
+![12](https://user-images.githubusercontent.com/112076418/202877854-ef2b6fe1-bb93-4973-8d7a-3dc55ddc0da3.png)
+ 
+Ja vielä sama muille orjille: 
+```bash
+miika@UbuntuServer:/srv/salt/komennot$ sudo salt '*' state.apply komennot
+----------
+          ID: /usr/local/bin/hello.py
+    Function: file.managed
+      Result: True
+     Comment: File /usr/local/bin/hello.py updated
+     Started: 03:07:07.800297
+    Duration: 123.111 ms
+     Changes:   
+              ----------
+              diff:
+                  New file
+              mode:
+                  0755
+
+Summary for UbuntuDesktop
+------------
+```
+Kuva ennen ja jälkeen komennot tilan päivittämisestä:
+
+![13](https://user-images.githubusercontent.com/112076418/202877970-1ed1806d-7108-41e1-bb12-5c2dd7a5c26d.png)
+
+
+
+
 ### d) Laiskaa skriptailua. Tee kansio, josta jokainen skripti kopioituu orjille.
