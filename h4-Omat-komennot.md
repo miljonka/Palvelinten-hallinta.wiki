@@ -31,7 +31,7 @@ miika@UbuntuServer:~/komennot$ chmod ugo+x hei.sh
 miika@UbuntuServer:~/komennot$ ls -l hei.sh
 -rwxrwxr-x 1 miika miika 35 Nov 19 15:17 hei.sh
 ```
-Nyt tiedosto oli kaikinpuolin kunnossa, joten testasin ajaa sen paikallisesti komennolla: `./hei.sh`
+Nyt tiedosto oli kaikinpuolin kunnossa, joten testasin ajaa sen uudestaan komennolla: `./hei.sh`
 ```bash
 miika@UbuntuServer:~/komennot$ ./hei.sh
 Hei maailma
