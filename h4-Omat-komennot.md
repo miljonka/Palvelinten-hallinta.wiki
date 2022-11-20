@@ -17,8 +17,8 @@ Nopea testi toimiiko komento:
 miika@UbuntuServer:~/komennot$ ./hei.sh
 hei.sh: command not found
 ```
-
-Tiedoston luomisen jälkeen oli tiedostosta tehtävä ajettava tiedosto. Ajettavaa tiedostoa kuvaa kirjain "x". Komennolla `ls -l hei.sh` näin, että kukaan ryhmä ei pysty ajamaan tiedostoa. 
+Command not found.
+Tiedoston luomisen jälkeen oli tiedostosta tehtävä ajettava tiedosto. Ajettavaa tiedostoa kuvaa kirjain "x". Komennolla `ls -l hei.sh` näin, että mikään ryhmä ei pysty ajamaan tiedostoa. 
 
 ```bash
 miika@UbuntuServer:~/komennot$ ls -l hei.sh
