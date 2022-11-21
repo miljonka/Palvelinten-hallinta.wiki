@@ -439,10 +439,133 @@ Palvelinten hallinta - kevään 2021 "Krister" nimimerkin oma moduuli:
 Adblockin asennus Firefoxiin, BleachBit siivioushojelman ja Thunderbird sähköpostisovelluksen asennus saltilla. Projektissa jonkin verran erroria ja virhetilanteita, eikä lopputulos kuulemma ollut haluttu tekijän mukaan, mutta koko prosessi oli hyvin raportoitu ja maaliin päästiin!
 
 
-e) Lukua, ei luottamusta. Kokeile yhtä kohdassa d-Intel löytämääsi modulia koneella. Tämä on infraa koodina, joten luottamusta ei tarvita. Voit lukea koodista, mitä olet ajamassa.
+**e) Lukua, ei luottamusta. Kokeile yhtä kohdassa d-Intel löytämääsi modulia koneella. Tämä on infraa koodina, joten luottamusta ei tarvita. Voit lukea koodista, mitä olet ajamassa.**
+
+Päätin kokeilla "myllys" nimimerkin [Steam](https://myllys.wordpress.com/palvelinten-hallinta-harjoitus-7-oma-moduli-spring-2021/) asennus modulia. Menin linkissä olevalle sivulle ja sieltä linkillä modulin github sivulle: https://github.com/myllys/moduuli.
+
+![19](https://user-images.githubusercontent.com/112076418/202932848-7bf78aa1-17e2-4294-b083-ac44eec72d5f.png)
+
+Aloitin kloonaamalla repositoryn ylläolevan kuvan https linkin avulla.
+```bash
+miika@UbuntuDesktop:~$ git clone https://github.com/myllys/moduuli.git
+Cloning into 'moduuli'...
+remote: Enumerating objects: 45, done.
+remote: Counting objects: 100% (45/45), done.
+remote: Compressing objects: 100% (44/44), done.
+remote: Total 45 (delta 9), reused 0 (delta 0), pack-reused 0
+Receiving objects: 100% (45/45), 22.36 KiB | 880.00 KiB/s, done.
+Resolving deltas: 100% (9/9), done.
+miika@UbuntuDesktop:~$ cd moduuli/
+miika@UbuntuDesktop:~/moduuli$ ls
+LICENSE  steam
+miika@UbuntuDesktop:~/moduuli$ cd steam
+miika@UbuntuDesktop:~/moduuli/steam$ ls
+init.sls  steam.gpg  steam.list
+```
+Kopioin steam kansion sisältöineen /srv/salt/ kansioon.
+```bash
+miika@UbuntuDesktop:~/moduuli$ sudo cp -r steam /srv/salt/
+miika@UbuntuDesktop:~/moduuli$ cd /srv/salt/steam
+miika@UbuntuDesktop:/srv/salt/steam$ ls
+init.sls  steam.gpg  steam.list
+miika@UbuntuDesktop:/srv/salt/steam$ 
+```
+Kurkkasin init.sls tiedostoon mitä se pitää sisällää:
+```bash
+miika@UbuntuDesktop:/srv/salt/steam$ cat init.sls 
+# steam.gpg key
+/etc/apt/trusted.gpg.d/steam.gpg:
+  file.managed:
+    - source: salt://steam/steam.gpg
+    
+# steam.list for install
+/etc/apt/sources.list.d/steam.list:
+  file.managed:
+    - source: salt://steam/steam.list
+
+# need support for 32-bit
+sudo dpkg --add-architecture i386:
+  cmd.run
+
+# update before installing steam
+apt-get update:
+  cmd.run
+
+apt-get install:
+  cmd.run
+
+# suggested libraries from repo.steampowered
+apt-get install -y libgl1-mesa-dri:amd64:
+  cmd.run
+
+apt-get install -y libgl1-mesa-dri:i386:
+  cmd.run
+ 
+apt-get install -y libgl1-mesa-glx:amd64:
+  cmd.run
+
+apt-get install -y libgl1-mesa-glx:i386:
+  cmd.run
+  
+# steam lisenssin ehtojen hyväksyminen
+dpkg_steam_license:
+  cmd.run:
+   - unless: which steam
+   - name: '/bin/echo /usr/bin/debconf steam/license note | /usr/bin/debconf-set-selections'
+   - require_in:
+      - pkg: steam
+      - cmd: dpkg_steam_question
+
+dpkg_steam_question:
+  cmd.run:
+    - unless: which steam
+    - name: '/bin/echo /usr/bin/debconf steam/question select "I AGREE" | /usr/bin/debconf-set-selections'
+    - require_in:
+      - pkg: steam
+
+# If xterm not installed, launching steam will not work on some distros and will give error line 42: xterm command not found
+xterm:
+  pkg.installed
+
+steam:
+  pkg.installed:
+    - sources:
+      - steam-launcher: https://steamcdn-a.akamaihd.net/client/installer/steam.deb
+miika@UbuntuDesktop:/srv/salt/steam$ 
+```
+
+
+Kokeilin ajaa tilan komennolla: `sudo salt-call --local state.apply steam`
+
+. . . .
+
+Hetken odotuksen ja pitkän terminal tulostuksen jälkeen Steam Installer ikkuna avautuu:
+
+
+![steam](https://user-images.githubusercontent.com/112076418/202933306-07efe031-06b6-4bb4-aa69-1838311174fd.png)
+
+Start Steam klikkaamisen jälkeen aukesi uusi ikkunna, jossa Steam asentaa lisäpaketteja. Painoin tässä enteriä ja asennus jatkui.
+
+![b2da7308ad4020a8ad3738c8fe4a482d](https://user-images.githubusercontent.com/112076418/202933515-ebf46ad4-b651-4475-9559-9e195b1cab47.png)
+
+Steam alkoi päivittämään ja sen jälkeen asentui onnistuneesti.
+
+![steam](https://user-images.githubusercontent.com/112076418/202933527-a3bba231-5565-4fad-b1d5-7e291fb9f0d2.png)
+
+![Steam (2)](https://user-images.githubusercontent.com/112076418/202933608-ceb9b70f-0324-4fac-9524-5e1e3e803acf.png)
+
+
+
+
 
 
 Lähteet
+
 Tero Karvinen, Palvelinten hallinta https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews
 
 SaltStack https://docs.saltproject.io/en/latest/ref/states/all/salt.states.file.html
+
+Myllys Steam Moduli, https://myllys.wordpress.com/palvelinten-hallinta-harjoitus-7-oma-moduli-spring-2021/ ja https://github.com/myllys/moduuli
+
+
+
