@@ -245,6 +245,8 @@ Kyllä vain! Sain asennettua VLCn ja geditin Ubuntulla salt tilan avulla Windows
 
 ### Lähteet 
 
+Tero Karvinen, [Palvelinten hallinta](https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews)
+
 Tero Karvinen, [Control Windows with Salt](https://terokarvinen.com/2018/control-windows-with-salt/)
 
 SaltStack, [Display return data in JSON format](https://docs.saltproject.io/en/latest/ref/output/all/salt.output.json_out.html)
