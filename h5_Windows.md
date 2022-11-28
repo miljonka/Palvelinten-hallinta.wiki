@@ -211,7 +211,7 @@ miikanWindows:
         309
 ```
 
-Nyt Windows koneelle pitäisi pystyä lataamaan paketteja. Kokeilin suoraan tehdä tilan, joka asentaa pari pakettia.
+Nyt Windows koneelle pitäisi pystyä lataamaan paketteja. Kokeilin suoraan tehdä tilan, joka asentaa pari pakettia. (VLC media player ja gedit tekstieditori)
 
 ```bash
 miika@UbuntuDesktop:~$ cd /srv/salt/win
