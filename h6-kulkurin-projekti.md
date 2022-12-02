@@ -47,7 +47,7 @@ Lähdin seuraavien harjoitusten tekemiseen Tero Karvisen 1.12.2022 pidetyn [Palv
 
 ### a) Hello Vagrant. Asenna virtuaalikone Vagrantilla.
 
-Minulla oli Vagrant jo asennettuna ennen tehtävää. Sen sai ladattua ja asennettua osoitteesta: https://developer.hashicorp.com/vagrant/downloads \
+Minulla oli Vagrant jo asennettuna ennen tehtävän aloittamista. Sen sai ladattua ja asennettua osoitteesta: https://developer.hashicorp.com/vagrant/downloads \
 Host koneena toimi pöytäkoneeni, jossa on Windows 10, joten nämä tehtävät on tehty PowerShellillä. 
 
 Aloitin tekemällä kansion tulevalle virtuaalikoneelle.
@@ -86,7 +86,7 @@ Ylläolevan tapahtumalokin mukaan kone on nyt lisätty VirtualBoxiin, joten tark
 ![VagrantVM](https://user-images.githubusercontent.com/112076418/205385392-71b5a965-e26b-431b-95b8-550534bbc2b6.png)
 
 
-Siellähän se. Seuraavaksi kokeilin ottaa koneeseen yhteyden ssh:lla:
+VagrantVM virtuaalikone oli ilmestynyt! Seuraavaksi kokeilin ottaa koneeseen yhteyden ssh:lla:
 
 
 ![vagrantSSH](https://user-images.githubusercontent.com/112076418/205385412-80d9ee18-8ce4-4b94-8afc-0007f7638114.png)
