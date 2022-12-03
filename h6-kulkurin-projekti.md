@@ -202,7 +202,7 @@ Molemmilla pingailu onnistui ja nyt minulla oli koneet isanta ja renki1 samassa 
 
 ### c) Salt master-slave. Toteuta Salt master-slave -arkkitehtuuri verkon yli. Aseta edellisen kohdan kone renki1 orjaksi koneelle isanta.
 
-Aloitin tehtävän ensin asentamalla isanta-koneeseen salt-master demonin ja renk1-koneeseen salt-minion demonin:
+Aloitin tehtävän ensin asentamalla isanta-koneeseen salt-master demonin ja renki1-koneeseen salt-minion demonin:
 ```
 vagrant@isanta:~$ sudo apt-get install salt-master 
 vagrant@renki1:~$ sudo apt-get install salt-minion
@@ -217,7 +217,7 @@ Sitten käynnistin vielä minion demonin uusiksi, jotta asetukset tulevat voimaa
 ```
 vagrant@renki1:/etc/salt$ sudo systemctl restart salt-minion
 ```
-Nyt renk1-koneen pitäisi olla koputtelemassa isanta-konetta avaimen kera. Menin isanta-koneelle tarkistamaan asian katsomalla onko avainta tullut:
+Nyt renki1-koneen pitäisi olla koputtelemassa isanta-konetta avaimen kera. Menin isanta-koneelle tarkistamaan asian katsomalla onko avainta tullut:
 
 ![saltkey](https://user-images.githubusercontent.com/112076418/205459854-64ad1e91-e54c-47b6-941e-9972b5160f8a.png)
 
