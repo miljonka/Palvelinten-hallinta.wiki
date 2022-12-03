@@ -77,7 +77,7 @@ PS C:\users\MilDerP\vagrantVM>
 Komento loi boxille konfiguraatiotiedoston, johon ei tässä tehtävässä tarvinnut koskea. Koneen asennus ja käynnistys onnistui komennolla: `vagrant up`
 
 
-![1](https://user-images.githubusercontent.com/112076418/205385373-8c7c4d1d-3b2f-4ec5-af1c-66c9327c8a89.png)
+![1](https://user-images.githubusercontent.com/112076418/205443082-b1f76839-1a62-4641-8c60-daaf040ec687.png)
 
 
 Ylläolevan tapahtumalokin mukaan kone on nyt lisätty VirtualBoxiin, joten tarkistin asian kurkistamalla VM manageriin:
@@ -98,3 +98,109 @@ $ vagrant init debian/bullseye64
 $ vagrant up
 $ vagrant ssh
 ```
+
+**b) Yksityisverkko. Asenna kaksi virtuaalikonetta samaan verkkoon Vagrantilla. Laita toisen koneen nimeksi "isanta" ja toisen "renki1". Kokeile, että "renki1" saa yhteyden koneeseen "isanta" (esim. ping tai nc). Tehtävä tulee siis tehdä alusta, vaikka olisit ehtinyt kokeilla tätä tunnilla.**
+
+Kahden virtuaalikoneen asennus samaan verkkoon onnistui nopeasti seuraamalla ohjeita Tero Karvisen [Two Machine Virtual Network With Debian 11 Bullseye and Vagrant ](https://terokarvinen.com/2021/two-machine-virtual-network-with-debian-11-bullseye-and-vagrant/) artikkelista. Käytin artikkelissa sisältävää valmista Vagrantfileä ja muokkasin sitä omien tarpeiden mukaan.
+
+Aloitin luomalla uuden kansion `twoVMs` ja tekemällä kansioon Vagrantfilen, jonne tuli seuraava sisältö:
+```
+PS C:\Users\MilDerP> mkdir twoVMs
+PS C:\Users\MilDerP> cd twoVMs
+PS C:\Users\MilDerP\twoVMs> notepad Vagrantfile
+
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+# Copyright 2019-2021 Tero Karvinen http://TeroKarvinen.com
+
+$tscript = <<TSCRIPT
+set -o verbose
+apt-get update
+apt-get -y install tree
+echo "Done - set up test environment - https://terokarvinen.com/search/?q=vagrant"
+TSCRIPT
+
+Vagrant.configure("2") do |config|
+	config.vm.synced_folder ".", "/vagrant", disabled: true
+	config.vm.synced_folder "shared/", "/home/vagrant/shared", create: true
+	config.vm.provision "shell", inline: $tscript
+	config.vm.box = "debian/bullseye64"
+
+	config.vm.define "isanta" do |isanta|
+		isanta.vm.hostname = "isanta"
+		isanta.vm.network "private_network", ip: "192.168.88.101"
+	end
+
+	config.vm.define "renki1", primary: true do |renki1|
+		renki1.vm.hostname = "renki1"
+		renki1.vm.network "private_network", ip: "192.168.88.102"
+	end
+	
+end
+```
+```
+PS C:\Users\MilDerP\twoVMs> ls
+
+    Directory: C:\Users\MilDerP\twoVMs
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         03-Dec-22     14:26            828 Vagrantfile.txt
+```
+Notepad tekee tiedostosta automaattisesti tekstitiedoston, jolloin Vagrantfile ei toimi kun sitä yritetään pystyttää:
+
+![txtisbad](https://user-images.githubusercontent.com/112076418/205441086-61ea57e6-66b6-4179-8ea2-8b34779700e3.png)
+
+Uudelleennimesin tiedoston komennolla: `mv Vagrantfile.txt Vagrantfile`. Toinen tapa olisi voinut olla tehdä kommentoitu Vagrantfile komennolla `vagrant init` ja lisätä sisältö sinne.
+```
+PS C:\Users\MilDerP\twoVMs> mv .\Vagrantfile.txt Vagrantfile
+PS C:\Users\MilDerP\twoVMs> ls
+
+    Directory: C:\Users\MilDerP\twoVMs
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         03-Dec-22     14:26            828 Vagrantfile
+```
+Kokeilin pystytystä uudelleen:
+```
+PS C:\Users\MilDerP\twoVMs> vagrant up                                                                                
+Bringing machine 'isanta' up with 'virtualbox' provider...                                                              
+Bringing machine 'renki1' up with 'virtualbox' provider... 
+==> isanta: Importing base box 'debian/bullseye64'...
+==> renki1: Importing base box 'debian/bullseye64'...
+...
+...
+
+```
+Pitkän tulostuksen jälkeen koneiden pitäisi nyt olla käytettävissä. Katsoin VM Manageriin ja sinne oli ilmestynyt kaksi uutta virtuaalikonetta, kuten oli tarkoitus.
+
+![kaksiuutta](https://user-images.githubusercontent.com/112076418/205441807-d08b1e20-2f1f-46b5-b536-7c40c13c0bd0.png)
+
+Sitten kokeilin ottaa ssh yhteyden molempiin koneisiin:
+
+![renk1](https://user-images.githubusercontent.com/112076418/205442148-4166614e-c269-47b4-92a4-977ca78a4d95.png)![8430c69914adfa9b348fce2a96521c68](https://user-images.githubusercontent.com/112076418/205442170-1565cb2f-a07a-4d6f-996d-451940944f9b.png)
+
+Molemmat koneet onnistuneesti asennettu ja niihin saadaan yhteys. Seuraavaksi oli tarkoitus pingata isanta-koneella renki1-konetta ja toisinpäin selvittääkseni yhteyden tilanteen. Ensin täytyi tietysti saada IP-osoitteet. Ne määriteltiin Vagrantfileä tehdessä, jotka tässä tapauksessa olivat:
+
+isanta.vm.network "private_network", ip: "192.168.88.101" \
+renki1.vm.network "private_network", ip: "192.168.88.102"
+
+`vagrant@renki1:~$ ip a` toimisi myös IP-osoitteen selvittämiseksi.
+
+Ensin kokeilin isanta-koneella pingata renki1-konetta:
+
+![ping renki](https://user-images.githubusercontent.com/112076418/205442900-316a3ba4-86a6-4b1d-a7ae-360522fcbcde.png)
+
+ja sen jälkeen renki1-koneella isanta-konetta:  
+
+![pingisanta](https://user-images.githubusercontent.com/112076418/205442915-05150440-fb0f-43bc-beaf-be4b33618688.png)
+
+Molemmilla pingailu onnistui ja nyt minulla oli koneet isanta ja renki1 samassa verkossa.
+
+### c) Salt master-slave. Toteuta Salt master-slave -arkkitehtuuri verkon yli. Aseta edellisen kohdan kone renki1 orjaksi koneelle isanta.
+
+
+
+
+
