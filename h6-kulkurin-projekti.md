@@ -5,9 +5,9 @@
 - Artikkelissa pika-ohje virtuaalikoneen asennukseen Vagrantilla. 
 Kolmella komennolla komennolla virtuaalikone pystyssä ja hallinnassa:
 ```
-$ vagrant init debian/bullseye64
-$ vagrant up
-$ vagrant ssh
+   $ vagrant init debian/bullseye64
+   $ vagrant up
+   $ vagrant ssh
 ```
 - Virtuaalikoneen ja sen tiedostojen tuhoaminen yhdellä komennolla: `$ vagrant destroy`
 
@@ -43,7 +43,7 @@ Key for minion tero accepted.
 --
 &nbsp;
 
-Lähdin seuraavien harjoitusten tekemiseen Tero Karvisen 1.12.2022 pidetyn [Palvelinten hallinta](https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews) -kurssin oppitunnin pohjalta. Apuna muistiinpanot ja aiemmin tunnilla tehdyt tehtävät. Harjoituksissa käytin ympäristönä omaa pöytäkonetta, jossa on Windows 10, sekä VirtualBoxin kautta Ubuntua (22.04.1 LTS).
+Lähdin seuraavien harjoitusten tekemiseen Tero Karvisen 1.12.2022 pidetyn [Palvelinten hallinta](https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews) -kurssin oppitunnin pohjalta. Apuna muistiinpanot ja aiemmin tunnilla tehdyt tehtävät, sekä ylläolevat artikkelit. Harjoituksissa käytin ympäristönä omaa pöytäkonetta, jossa on Windows 10. 
 
 ### a) Hello Vagrant. Asenna virtuaalikone Vagrantilla.
 
@@ -99,7 +99,7 @@ $ vagrant up
 $ vagrant ssh
 ```
 
-**b) Yksityisverkko. Asenna kaksi virtuaalikonetta samaan verkkoon Vagrantilla. Laita toisen koneen nimeksi "isanta" ja toisen "renki1". Kokeile, että "renki1" saa yhteyden koneeseen "isanta" (esim. ping tai nc). Tehtävä tulee siis tehdä alusta, vaikka olisit ehtinyt kokeilla tätä tunnilla.**
+### b) Yksityisverkko. Asenna kaksi virtuaalikonetta samaan verkkoon Vagrantilla. Laita toisen koneen nimeksi "isanta" ja toisen "renki1". Kokeile, että "renki1" saa yhteyden koneeseen "isanta" (esim. ping tai nc). Tehtävä tulee siis tehdä alusta, vaikka olisit ehtinyt kokeilla tätä tunnilla.
 
 Kahden virtuaalikoneen asennus samaan verkkoon onnistui nopeasti seuraamalla ohjeita Tero Karvisen [Two Machine Virtual Network With Debian 11 Bullseye and Vagrant ](https://terokarvinen.com/2021/two-machine-virtual-network-with-debian-11-bullseye-and-vagrant/) artikkelista. Käytin artikkelissa sisältävää valmista Vagrantfileä ja muokkasin sitä omien tarpeiden mukaan.
 
@@ -151,7 +151,7 @@ Notepad tekee tiedostosta automaattisesti tekstitiedoston, jolloin Vagrantfile e
 
 ![txtisbad](https://user-images.githubusercontent.com/112076418/205441086-61ea57e6-66b6-4179-8ea2-8b34779700e3.png)
 
-Uudelleennimesin tiedoston komennolla: `mv Vagrantfile.txt Vagrantfile`. Toinen tapa olisi voinut olla tehdä kommentoitu Vagrantfile komennolla `vagrant init` ja lisätä sisältö sinne.
+Uudelleennimesin tiedoston komennolla: `mv Vagrantfile.txt Vagrantfile`
 ```
 PS C:\Users\MilDerP\twoVMs> mv .\Vagrantfile.txt Vagrantfile
 PS C:\Users\MilDerP\twoVMs> ls
@@ -162,7 +162,9 @@ Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
 -a----         03-Dec-22     14:26            828 Vagrantfile
 ```
-Kokeilin pystytystä uudelleen:
+Toinen tapa olisi voinut olla tehdä kommentoitu Vagrantfile komennolla `vagrant init` ja lisätä sisältö sinne.
+
+Sitten kokeilin pystytystä uudelleen:
 ```
 PS C:\Users\MilDerP\twoVMs> vagrant up                                                                                
 Bringing machine 'isanta' up with 'virtualbox' provider...                                                              
@@ -200,7 +202,31 @@ Molemmilla pingailu onnistui ja nyt minulla oli koneet isanta ja renki1 samassa 
 
 ### c) Salt master-slave. Toteuta Salt master-slave -arkkitehtuuri verkon yli. Aseta edellisen kohdan kone renki1 orjaksi koneelle isanta.
 
+Aloitin tehtävän ensin asentamalla isanta-koneeseen salt-master demonin ja renk1-koneeseen salt-minion demonin:
+```
+vagrant@isanta:~$ sudo apt-get install salt-master 
+vagrant@renki1:~$ sudo apt-get install salt-minion
+```
+Sitten määritin renki1-koneelle masteriksi isanta-koneen. Eli menin /etc/salt/ kansioon ja lisäsin minion tiedostoon isanta-koneen IP-osoitteen.
+```
+vagrant@renki1:/etc/salt$ sudoedit minion
+master: 192.168.88.101
+id: renki1
+```
+Sitten käynnistin vielä minion demonin uusiksi, jotta asetukset tulevat voimaan:
+```
+vagrant@renki1:/etc/salt$ sudo systemctl restart salt-minion
+```
+Nyt renk1-koneen pitäisi olla koputtelemassa isanta-konetta avaimen kera. Menin isanta-koneelle tarkistamaan asian katsomalla onko avainta tullut:
 
+![saltkey](https://user-images.githubusercontent.com/112076418/205459854-64ad1e91-e54c-47b6-941e-9972b5160f8a.png)
 
+Hyväksyin avaimen ja nyt renki1 on isännän orjakone. Testasin vielä, että vastaako se käskyihin.
+
+![hello](https://user-images.githubusercontent.com/112076418/205461393-3997cc8b-4950-4c16-86e1-3405e19625dd.png)
+
+Orja vastasi käskyihin ja nyt renki1 oli onnistuneesti isännän orja.
+
+### d) Oma suola. Tee ensimmäinen työversio projektistasi. Miniprojektilla tulee olla jokin tarkoitus, vaikka se olisi keksitty. Projektilla tulee olla sivu (esim. Github, Gitlab...), josta selviää projektin perustiedot. Toiminnallisuutta tulee olla kokeiltu, mutta sen ei tarvitse olla valmis. Valmiit projektit esitellään viimeisellä tapaamiskerralla. Tässä tehtävässä palautettava työversio ei siis ole vielä lopullinen.
 
 
