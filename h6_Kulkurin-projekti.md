@@ -2,8 +2,8 @@
 
 **[Karvinen 2017: Vagrant Revisited – Install & Boot New Virtual Machine in 31 seconds](https://terokarvinen.com/2017/04/11/vagrant-revisited-install-boot-new-virtual-machine-in-31-seconds/)**
 
-- Artikkelissa pika-ohje virtuaalikoneen asennukseen Vagrantilla. 
-Kolmella komennolla komennolla virtuaalikone pystyssä ja hallinnassa:
+- Artikkelissa pika-ohje virtuaalikoneen asennukseen Vagrantilla. Asennuksen jälkeen 
+kolmella komennolla virtuaalikone pystyssä ja hallinnassa:
 ```
    $ vagrant init debian/bullseye64
    $ vagrant up
