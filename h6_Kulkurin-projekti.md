@@ -231,6 +231,10 @@ Orja vastasi käskyihin ja nyt renki1 oli onnistuneesti isännän orja.
 
 Work in Progress: [Projekti](https://github.com/miljonka/miniproject/blob/main/README.md)
 
+Ideana minulla oli tehdä ensisijaisesti oma salt moduuli, jonka avulla voi asentaa hyödyllisiä ohjelmia Linuxille. Miksipä ei Windowsillekin. Valitettavasti rajallinen aika työstää projektia rajoittaa tekemistä, joten tämä projekti on tehty Linux ympäristössä, kohdeyleisönä Linuxin käyttäjät.
+
+Ensimmäinen vaihe projektissani on saada aikaan salt tila, joka asentaa Firefoxin ja uBlock mainostenestolaajennuksen. Tarkoituksena olisi saada lisättyä vielä Firefoxin lisäksi muutamia ohjelmia ja ehkä muokata niiden asetuksiakin.
+
 ### Lähteet
 
 [Configuration Management Systems - Palvelinten Hallinta ](https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews)
