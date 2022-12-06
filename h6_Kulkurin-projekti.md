@@ -229,7 +229,7 @@ Orja vastasi käskyihin ja nyt renki1 oli onnistuneesti isännän orja.
 
 ### d) Oma suola. Tee ensimmäinen työversio projektistasi. Miniprojektilla tulee olla jokin tarkoitus, vaikka se olisi keksitty. Projektilla tulee olla sivu (esim. Github, Gitlab...), josta selviää projektin perustiedot. Toiminnallisuutta tulee olla kokeiltu, mutta sen ei tarvitse olla valmis. Valmiit projektit esitellään viimeisellä tapaamiskerralla. Tässä tehtävässä palautettava työversio ei siis ole vielä lopullinen.
 
-Coming soon
+Work in Progress: [Projekti](https://github.com/miljonka/miniproject/blob/main/README.md)
 
 ### Lähteet
 
