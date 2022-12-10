@@ -53,9 +53,9 @@ Package found and installation done! And the result is:
 
 Now that Firefox-ESR and uBlock are working, one thing that must be done is to set default startup page to google.com because of its ease of access to stuff like gmail, drive, youtube, maps and more. Its good stuff to have them available on browser startup instead of having to navigate to google.com everytime. 
 
-For this task, I used Tero Karvinen's [Firefox System Wide Settings – /etc/firefox/syspref.js](https://terokarvinen.com/2016/firefox-system-wide-settings-etcfirefoxsyspref-js/) article I found out by googling. 
+For this task, I used Tero Karvinen's [Firefox System Wide Settings – /etc/firefox/syspref.js](https://terokarvinen.com/2016/firefox-system-wide-settings-etcfirefoxsyspref-js/) article as base information that I found out by googling. 
 
-I started by going into the directory:
+I started by going into the directory /etc/firefox-esr/ to see if there are any files I can configure:
 ```bash
 pinokkio@debian:~$ cd /etc/firefox-esr/
 pinokkio@debian:/etc/firefox-esr$ ls
@@ -74,13 +74,13 @@ Saving and exiting.. and to see the result if something happened or not, I opene
 ![kuva](https://user-images.githubusercontent.com/112076418/206851758-32ef110e-a204-48a4-be3f-3b68273a7c49.png)
 
 YES! Homepage is now google.com like I wanted. Now I have Firefox and uBlock with google.com as a default startup page. \
-I made a backup of firefox-esr.js file to my home directory, so I can use it later in the automating part.
+I made a backup the of firefox-esr.js file to my home directory, so I can use it later in the automating part.
 ```bash
 pinokkio@debian:/etc/firefox-esr$ sudo cp firefox-esr.js ~/
 ```
 
 Next up is to download and install Discord. \
-I first tried to install discord with `sudo apt install discord` to see if there are packets available for discord:
+I first tried to install discord with `sudo apt install discord` to see if there are packages available for discord:
 ```bash
 pinokkio@debian:~$ sudo apt install discord
 Reading package lists... Done
@@ -190,7 +190,7 @@ Before applying the state I did not have firefox:
 
 ![206847983-8ddc228f-28f0-4289-ab7c-23687798fe9a](https://user-images.githubusercontent.com/112076418/206855694-eb201649-580b-439a-9ac5-0c6b691a2a50.png)
 
-After applying the state with command: `sudo salt-call --local state.apply Starterpack`
+After applying the state with command: `$sudo salt-call --local state.apply Starterpack`
 
 ![206848957-a644621a-85e1-43ab-9549-f6251b8015f2](https://user-images.githubusercontent.com/112076418/206855734-e2c015d1-ab08-4f93-b504-07bfebd6fefe.png)
 
@@ -207,7 +207,7 @@ Before applying the state I did not have ublock:
 
 ![noublock](https://user-images.githubusercontent.com/112076418/206856389-aa4e6978-792d-446e-9238-74c3ad7be653.png)
 
-After applying the state with command: `sudo salt-call --local state.apply Starterpack`
+After applying the state with command: `$sudo salt-call --local state.apply Starterpack`
 
 ![206856209-57d4fca0-be54-4b26-9565-20deac18c009](https://user-images.githubusercontent.com/112076418/206856292-541410be-1161-42d2-88b7-05b7637844fe.png)
 
@@ -225,7 +225,7 @@ pinokkio@debian:/srv/salt/Starterpack$ sudoedit init.sls
 ```
 ![kuva](https://user-images.githubusercontent.com/112076418/206857001-cdfc5ea5-b6c5-4241-bf0c-5cf30acf96af.png)
 
-Now when I run the state, it should create the file firefox-esr.js I had moved to Starterpack folder to /etc/firefox-esr/ folder and homepage should be set to google.
+Now when I run the state, it should create the file firefox-esr.js from Starterpack to /etc/firefox-esr/ folder and as a result Firefox homepage should be set to google.
 
 Before applying the state my homepage was not google:
 
@@ -240,6 +240,193 @@ Done! Everything related to Firefox works and below is a recap of all of the sta
 ![kuva](https://user-images.githubusercontent.com/112076418/206857283-cfc99770-e9eb-4bcb-b245-dc68cebbce8f.png)
 
 ### Discord
+
+I started by moving the previously downloaded discord.deb that I used to install Discord manually to /srv/salt/Starterpack \
+
+```bash
+pinokkio@debian:~$ ls /home
+discord-0.0.22.deb  pinokkio
+pinokkio@debian:~$ sudo mv /home/discord-0.0.22.deb /srv/salt/Starterpack/
+```
+Next up, creating a state that creates discord.deb file to /home directory. Back to editing init.sls
+```bash
+pinokkio@debian:~$ cd /srv/salt/Starterpack/
+pinokkio@debian:/srv/salt/Starterpack$ sudoedit init.sls
+```
+![kuva](https://user-images.githubusercontent.com/112076418/206861071-8accd67f-dd30-42ff-9f36-12444fa0a4d7.png)
+
+Time to test. Before applying the state discord was nowhere to be found:
+
+![kuva](https://user-images.githubusercontent.com/112076418/206861412-f23be175-57fd-45bc-80bc-27a846ad50c9.png)
+
+After applying the state with command: `$sudo salt-call --local state.apply Starterpack`
+
+![2c6fc000bb98caf03178b0941c46e443](https://user-images.githubusercontent.com/112076418/206861577-4378f4fe-473f-41da-8947-39965024b562.png)
+
+Discord installed succesfully!
+
+Running `$sudo salt-call --local state.apply Starterpack` again confirms that everything is in the correct state!
+
+![5d3fefc4eaa61dd95cec61b00ec9f6df](https://user-images.githubusercontent.com/112076418/206861712-87ffa73d-988d-4bbf-acce-22c50183edba.png)
+
+Final test to see if everything is working as it should. I unistalled and removed everything I've just done and then try to re-apply the state.
+
+```
+pinokkio@debian:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-origin-firefox discord
+pinokkio@debian:~$ sudo rm /home/discord-0.0.22.deb
+pinokkio@debian:~$ sudo salt-call --local state.apply Starterpack
+local:
+----------
+          ID: firefox-esr
+    Function: pkg.installed
+      Result: True
+     Comment: The following packages were installed/updated: firefox-esr
+     Started: 17:34:27.577326
+    Duration: 33342.865 ms
+     Changes:   
+              ----------
+              firefox-esr:
+                  ----------
+                  new:
+                      102.5.0esr-1~deb11u1
+                  old:
+              libdbus-glib-1-2:
+                  ----------
+                  new:
+                      0.110-6
+                  old:
+----------
+          ID: webext-ublock-origin-firefox
+    Function: pkg.installed
+      Result: True
+     Comment: 1 targeted package was installed/updated.
+     Started: 17:35:00.924058
+    Duration: 7001.637 ms
+     Changes:   
+              ----------
+              webext-ublock-origin-firefox:
+                  ----------
+                  new:
+                      1.42.0+dfsg-1~deb11u1
+                  old:
+----------
+          ID: /etc/firefox-esr/firefox-esr.js
+    Function: file.managed
+      Result: True
+     Comment: File /etc/firefox-esr/firefox-esr.js updated
+     Started: 17:35:07.928024
+    Duration: 38.153 ms
+     Changes:   
+              ----------
+              diff:
+                  --- 
+                  +++ 
+                  @@ -7,6 +7,11 @@
+                   // Note that pref("name", value, locked) is allowed in these
+                   // preferences files if you don't want users to be able to override
+                   // some preferences.
+                  +
+                  +//set homepage
+                  +pref('browser.startup.homepage', "http://google.com/ncr");
+                  +
+                  +pref('startup.homepage_welcome_url', "http://google.com/ncr");
+                   
+                   pref("extensions.update.enabled", true);
+                   
+----------
+          ID: /home/discord-0.0.22.deb
+    Function: file.managed
+      Result: True
+     Comment: File /home/discord-0.0.22.deb updated
+     Started: 17:35:07.966324
+    Duration: 4339.664 ms
+     Changes:   
+              ----------
+              diff:
+                  New file
+              mode:
+                  0644
+----------
+          ID: discord_install
+    Function: pkg.installed
+      Result: True
+     Comment: The following packages were installed/updated: discord
+     Started: 17:35:12.308978
+    Duration: 31064.319 ms
+     Changes:   
+              ----------
+              discord:
+                  ----------
+                  new:
+                      0.0.22
+                  old:
+              gconf-service:
+                  ----------
+                  new:
+                      3.2.6-7
+                  old:
+              gconf2-common:
+                  ----------
+                  new:
+                      3.2.6-7
+                  old:
+              libc++1:
+                  ----------
+                  new:
+                      1:11.0-51+nmu5
+                  old:
+              libc++1-11:
+                  ----------
+                  new:
+                      1:11.0.1-2
+                  old:
+              libc++abi1-11:
+                  ----------
+                  new:
+                      1:11.0.1-2
+                  old:
+              libgconf-2-4:
+                  ----------
+                  new:
+                      3.2.6-7
+                  old:
+
+Summary for local
+------------
+Succeeded: 5 (changed=5)
+Failed:    0
+------------
+Total states run:     5
+Total run time:  75.787 s
+pinokkio@debian:~$ 
+```
+Success! And to confirm I opened Discord and Firefox. Discord opened correctly, Firefox has google.com as a homepage and uBlock installed.
+
+
+![kuva](https://user-images.githubusercontent.com/112076418/206863197-d1301b62-7b65-4068-bf87-ac621e566e10.png)
+
+Everything works perfectly locally. Next up is to test if I can apply the state to my Ubuntu minion.
+
+***
+
+### Applying the state to my Ubuntu minion
+
+First, I checked if my previously connected minion responds to me:
+```bash
+pinokkio@debian:~$ sudo salt '*' cmd.run "echo Hello"
+UbuntuDesktop:
+    Hello
+```
+Cool, I got a respond so I assume I can go straigth to testing. \
+I applied the Starterpack state to minions with command: `$sudo salt '*' state.apply Starterpack`
+
+
+
+
+
+
+
+
 
 
 
