@@ -166,7 +166,7 @@ pinokkio@debian:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-
 ```
 
 ***
-## Automating the installing process (Creating salt state to install the apps)
+### Automating the installing process (Creating salt state to install the apps)
 
 Im doing this part piece by piece to minimize errors and to help troubleshoot problems if they happen to occur.
 
