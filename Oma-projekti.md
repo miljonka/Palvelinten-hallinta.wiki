@@ -417,9 +417,10 @@ pinokkio@debian:~$ sudo salt '*' cmd.run "echo Hello"
 UbuntuDesktop:
     Hello
 ```
-Cool, I got a respond so I assume I can go straigth to testing. \
+Cool, I got a respond so I assume I can go straigth to testing. Before that, I removed the Snap version of the regular Firefox from Ubuntu with: `miljo@UbuntuDesktop:~$ sudo snap remove firefox`
 
-I applied the Starterpack state to minions with command: `$sudo salt '*' state.apply Starterpack` \
+I applied the Starterpack state to minions on Debian with command: `$sudo salt '*' state.apply Starterpack` 
+
 And the result is...
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206879941-2c4698fe-347a-4e47-b3e0-cb9cfba30143.png)
@@ -449,7 +450,7 @@ Press [ENTER] to continue or Ctrl-c to cancel.
 
 Fetched 228 kB in 2s (151 kB/s)         
 Reading package lists... Done
-miljo@UbuntuDesktop:~$ 
+```
 
 Repository added, now lets try again:
 ```bash
@@ -564,11 +565,97 @@ Then I tried opening Firefox again and:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206882544-49a80976-2de7-4849-9d96-f3a8523897a9.png)
 
-Voilá! Homepage set to google. Next thing I had to do was to correct the Debian masters init.sls file so that it adds a file called syspref.js instead of firefox-esr.js if the state is being applied to Ubuntu, and also to add the mozillaPPA repository.
+Voilá! Homepage set to google. Next thing I had to do was to correct the Debian masters init.sls file so that it adds a file called syspref.js instead of firefox-esr.js if the state is being applied to Ubuntu, and also to add the mozillaPPA repository. So once again, I removed everthing I just did:
 
-### 
+```bash
+miljo@UbuntuDesktop:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-origin-firefox discord
+sudo add-apt-repository --remove ppa:mozillateam/ppa
+```
 
 
+### Back to init.sls
+
+So.. I went back to my Debian system and tried to add the repo through pkgrepo.managed (thanks for the tip [therealhalonen](https://github.com/therealhalonen)):
+
+![kuva](https://user-images.githubusercontent.com/112076418/206900591-ff118774-eedd-4d96-ab29-6ca30833cd44.png)
+
+After running the state, I got following:
+
+![ERROR](https://user-images.githubusercontent.com/112076418/206901526-a0ec5c57-0ca4-46e7-b64a-6cb147f40912.png)
+
+Googling about this problem wasn't hard. Plenty of people having the same issue as me, and apparently its a bug. I couldn't find a good fix so I decided to try and create a state that runs the command: "sudo add-apt-repository -y ppa:mozillateam/ppa"
+
+![kuva](https://user-images.githubusercontent.com/112076418/206910937-4122c8d9-3611-4169-8725-28ef1941657a.png)
+
+And now running the state looks like: 
+
+![kuva](https://user-images.githubusercontent.com/112076418/206910971-6982fe61-0743-4e22-8d02-48b34ea1e298.png)
+
+It works! I'm not sure if this is the rigth way to go, but atleast its working after battling with this issue for quite some time. Last but not least, I added a variable that is set based on if the minion has Ubuntu or not. If the system is Ubuntu, Salt runs the command to get the Mozilla repository and changes the firefox-esr.js filename to syspref.js.
+
+Last test (hopefully) is to remove everything once again and see what happens. 
+
+```bash
+miljo@UbuntuDesktop:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-origin-firefox discord
+miljo@UbuntuDesktop:~$ sudo add-apt-repository --remove ppa:mozillateam/ppa
+```
+
+![kuva](https://user-images.githubusercontent.com/112076418/206911776-f64f1cf3-a194-4e65-91ca-19b05a3e3c47.png)
+
+After applying the state:
+
+![kuva](https://user-images.githubusercontent.com/112076418/206911886-81f881fd-d4c2-4d6f-96b1-20f48d5360b9.png)
+
+View on Ubuntu:
+
+![kuva](https://user-images.githubusercontent.com/112076418/206911834-85c1e97d-3cf8-4108-8b13-aace1f5f8213.png)
+
+Everything is working as they should. Firefox-ESR installed with uBlock and homepage set to google and Discord installed! The only problem with my solution is that everytime I apply the state, it executes the get_repo command. Thats why I'll have to edit the init.sls file one more time. Reading abit about [execution of arbitary commands](https://docs.saltproject.io/en/latest/ref/states/all/salt.states.cmd.html), I think I found a solution. I used " - creates: " so that the command under "get_repo:" only gets run if there is no such file to be found:
+
+![kuva](https://user-images.githubusercontent.com/112076418/206913903-5d0eaf6f-f9aa-4113-9af6-3f30c4902864.png)
+
+The final look of the init.sls is:
+```bash
+{% set filename = 'firefox-esr.js' %}
+
+{% if grains['os'] == 'Ubuntu' %}
+
+get_repo:
+  cmd.run:
+    - name: sudo add-apt-repository -y ppa:mozillateam/ppa
+    - creates: /etc/apt/sources.list.d/mozillateam-ubuntu-ppa-jammy.list
+
+#install_firefox_esr:
+#  pkgrepo.managed:
+#    - name: ppa:mozillateam/ppa
+#    - dist: precise
+#    - file: /etc/apt/sources.list.d/mozillateam.list
+
+{% set filename = 'syspref.js' %}
+
+{% endif %}
+
+firefox-esr:
+  pkg.installed
+
+webext-ublock-origin-firefox:
+  pkg.installed
+
+/etc/firefox-esr/{{filename}}:
+  file.managed:
+    - source: salt://Starterpack/firefox-esr.js
+
+/home/discord-0.0.22.deb:
+  file.managed:
+    - source: salt://Starterpack/discord-0.0.22.deb
+
+discord_install:
+  pkg.installed:
+    - sources:
+      - discord: /home/discord-0.0.22.deb
+```
+
+ 
 
 
 
