@@ -241,7 +241,7 @@ Done! Everything related to Firefox works and below is a recap of all of the sta
 
 ### Discord
 
-I started by moving the previously downloaded discord.deb that I used to install Discord manually to /srv/salt/Starterpack \
+I started by moving the previously downloaded discord.deb that I used to install Discord manually to /srv/salt/Starterpack 
 
 ```bash
 pinokkio@debian:~$ ls /home
@@ -583,7 +583,7 @@ After running the state, I got following:
 
 ![ERROR](https://user-images.githubusercontent.com/112076418/206901526-a0ec5c57-0ca4-46e7-b64a-6cb147f40912.png)
 
-Googling about this problem wasn't hard. Plenty of people having the same issue as me, and apparently its a bug. I couldn't find a good fix so I decided to try and create a state that runs the command: "sudo add-apt-repository -y ppa:mozillateam/ppa"
+Googling about this problem wasn't hard. Plenty of people having the same issue as me ([one example](https://github.com/saltstack/salt/issues/59065)), and apparently its a bug. I couldn't find a good fix so I decided to try and create a state that runs the command: "sudo add-apt-repository -y ppa:mozillateam/ppa"
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206910937-4122c8d9-3611-4169-8725-28ef1941657a.png)
 
@@ -593,7 +593,28 @@ And now running the state looks like:
 
 It works! I'm not sure if this is the rigth way to go, but atleast its working after battling with this issue for quite some time. Last but not least, I added a variable that is set based on if the minion has Ubuntu or not. If the system is Ubuntu, Salt runs the command to get the Mozilla repository and changes the firefox-esr.js filename to syspref.js.
 
-Last test (hopefully) is to remove everything once again and see what happens. 
+```bash
+{% set filename = 'firefox-esr.js' %}
+
+{% if grains['os'] == 'Ubuntu' %}
+
+get_repo:
+  cmd.run:
+    - name: sudo add-apt-repository -y ppa:mozillateam/ppa
+
+#install_firefox_esr:
+#  pkgrepo.managed:
+#    - name: ppa:mozillateam/ppa
+#    - dist: precise
+#    - file: /etc/apt/sources.list.d/mozillateam.list
+
+{% set filename = 'syspref.js' %}
+
+{% endif %}
+```
+
+
+Last test (hopefully) is to remove everything once again, apply the state and see what happens. 
 
 ```bash
 miljo@UbuntuDesktop:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-origin-firefox discord
@@ -655,9 +676,19 @@ discord_install:
       - discord: /home/discord-0.0.22.deb
 ```
 
- 
+***
 
+### Sources
 
+Salt https://saltproject.io/ \
+uBblock for Firefox https://packages.debian.org/bookworm/webext-ublock-origin-firefox \
+Tero Karvinen, Configuration Management Systems https://terokarvinen.com/2022/palvelinten-hallinta-2022p2/?from=MoodleNews \
+Tero Karvinen, Firefox systemwide settings https://terokarvinen.com/2016/firefox-system-wide-settings-etcfirefoxsyspref-js/ \
+Discord, download https://discord.com/ \
+Stackoverflow, Discord dependency problems https://stackoverflow.com/questions/53343241/dependency-problems-leaving-unconfigured \
+UbuntuHandbook, Install firefox deb https://ubuntuhandbook.org/index.php/2022/04/install-firefox-deb-ubuntu-22-04/ \
+GitHub errors https://github.com/saltstack/salt/issues/59065 \
+Salt, Understanding Jinja https://docs.saltproject.io/en/latest/topics/jinja/index.html
 
 
 
