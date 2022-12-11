@@ -676,6 +676,8 @@ discord_install:
       - discord: /home/discord-0.0.22.deb
 ```
 
+### Finished project ready to be distributed all over the world can be found [here](https://github.com/miljonka/miniproject).
+
 ***
 
 ### Sources
