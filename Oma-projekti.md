@@ -1,4 +1,4 @@
-
+EDIT: [My project ](https://github.com/miljonka/miniproject).
 
 My idea for the project was to come up with a [Salt](https://saltproject.io/) state that gives you good starter-pack of applications for everyday life. I knew that time was limited, so I chose to start with **Firefox-ESR**, **uBlock** and **Discord**. Im using these applications everyday for studying, working and during my free time, and would wish that every computer in the world would have them installed by default. 
 
