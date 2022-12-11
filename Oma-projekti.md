@@ -80,7 +80,7 @@ pinokkio@debian:/etc/firefox-esr$ sudo cp firefox-esr.js ~/
 ```
 
 Next up is to download and install Discord. \
-I first tried to install discord with `sudo apt install discord` to see if there are packages available for discord:
+I first tried to install discord with `$ sudo apt install discord` to see if there are packages available for discord:
 ```bash
 pinokkio@debian:~$ sudo apt install discord
 Reading package lists... Done
@@ -105,7 +105,7 @@ pinokkio@debian:~/Downloads$ ls /home
 discord-0.0.22.deb  pinokkio
 ```
 
-To install the deb file, I used `sudo dpkg -i /home/discord-0.0.22.deb`:
+To install the deb file, I used command: `$ sudo dpkg -i /home/discord-0.0.22.deb`:
 ```bash
 pinokkio@debian:~$ sudo dpkg -i /home/discord-0.0.22.deb
 Selecting previously unselected package discord.
@@ -190,7 +190,7 @@ Before applying the state I did not have firefox:
 
 ![206847983-8ddc228f-28f0-4289-ab7c-23687798fe9a](https://user-images.githubusercontent.com/112076418/206855694-eb201649-580b-439a-9ac5-0c6b691a2a50.png)
 
-After applying the state with command: `$sudo salt-call --local state.apply Starterpack`
+After applying the state with command: `$ sudo salt-call --local state.apply Starterpack`
 
 ![206848957-a644621a-85e1-43ab-9549-f6251b8015f2](https://user-images.githubusercontent.com/112076418/206855734-e2c015d1-ab08-4f93-b504-07bfebd6fefe.png)
 
@@ -207,7 +207,7 @@ Before applying the state I did not have ublock:
 
 ![noublock](https://user-images.githubusercontent.com/112076418/206856389-aa4e6978-792d-446e-9238-74c3ad7be653.png)
 
-After applying the state with command: `$sudo salt-call --local state.apply Starterpack`
+After applying the state with command: `$ sudo salt-call --local state.apply Starterpack`
 
 ![206856209-57d4fca0-be54-4b26-9565-20deac18c009](https://user-images.githubusercontent.com/112076418/206856292-541410be-1161-42d2-88b7-05b7637844fe.png)
 
@@ -231,7 +231,7 @@ Before applying the state my homepage was not google:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206857112-e47d278a-e39a-4176-97c6-9af3473389ab.png)
 
-After applying the state with command: `sudo salt-call --local state.apply Starterpack`
+After applying the state with command: `$ sudo salt-call --local state.apply Starterpack`
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206857188-35c6d2e3-b815-4ace-aa08-87a5a8b2476b.png)
 
@@ -259,13 +259,13 @@ Time to test. Before applying the state discord was nowhere to be found:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206861412-f23be175-57fd-45bc-80bc-27a846ad50c9.png)
 
-After applying the state with command: `$sudo salt-call --local state.apply Starterpack`
+After applying the state with command: `$ sudo salt-call --local state.apply Starterpack`
 
 ![2c6fc000bb98caf03178b0941c46e443](https://user-images.githubusercontent.com/112076418/206861577-4378f4fe-473f-41da-8947-39965024b562.png)
 
 Discord installed succesfully!
 
-Running `$sudo salt-call --local state.apply Starterpack` again confirms that everything is in the correct state!
+Running `$ sudo salt-call --local state.apply Starterpack` again confirms that everything is in the correct state!
 
 ![5d3fefc4eaa61dd95cec61b00ec9f6df](https://user-images.githubusercontent.com/112076418/206861712-87ffa73d-988d-4bbf-acce-22c50183edba.png)
 
@@ -418,10 +418,155 @@ UbuntuDesktop:
     Hello
 ```
 Cool, I got a respond so I assume I can go straigth to testing. \
-I applied the Starterpack state to minions with command: `$sudo salt '*' state.apply Starterpack`
 
+I applied the Starterpack state to minions with command: `$sudo salt '*' state.apply Starterpack` \
+And the result is...
 
+![kuva](https://user-images.githubusercontent.com/112076418/206879941-2c4698fe-347a-4e47-b3e0-cb9cfba30143.png)
 
+Discord installed but Firefox didnt. I get the following error:
+```bash
+- Running scope as unit: run-rf0c8ff37cd2d498cbf7de0a59ccb52fa.scope
+ E: Package 'firefox-esr' has no installation candidate
+```
+Im sure the problem is in my Ubuntu minion, so I went on to my UbuntuDesktop and tried to install Firefox-ESR there manually. 
+
+![kuva](https://user-images.githubusercontent.com/112076418/206880785-92efb404-78f0-4e27-aba6-623b7051bb1d.png)
+
+Here I got the same error. Googling a bit about the error, I found this article by [UbuntuHandbook](https://ubuntuhandbook.org/index.php/2022/04/install-firefox-deb-ubuntu-22-04/) saying that Ubuntu 22.04 has removed the .deb package for Firefox. Currently the default way to get Firefox is through a Snap package. I dont want to use Snap, but the .deb package instead, so I followed the articles instructions and tried adding the Mozillateam PPA repository to be able to install Firefox-ESR.
+
+```bash
+miljo@UbuntuDesktop:~$ sudo add-apt-repository ppa:mozillateam/ppa
+PPA publishes dbgsym, you may need to include 'main/debug' component
+Repository: 'deb https://ppa.launchpadcontent.net/mozillateam/ppa/ubuntu/ jammy main'
+Description:
+Mozilla Team's Firefox stable + 102 ESR and Thunderbird 102 stable builds
+
+Support for Ubuntu 16.04 ESM is included.
+More info: https://launchpad.net/~mozillateam/+archive/ubuntu/ppa
+Adding repository.
+Press [ENTER] to continue or Ctrl-c to cancel.
+
+Fetched 228 kB in 2s (151 kB/s)         
+Reading package lists... Done
+miljo@UbuntuDesktop:~$ 
+
+Repository added, now lets try again:
+```bash
+miljo@UbuntuDesktop:~$ sudo apt install firefox-esr 
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  xul-ext-ubufox
+The following NEW packages will be installed:
+  firefox-esr xul-ext-ubufox
+0 upgraded, 2 newly installed, 0 to remove and 21 not upgraded.
+Need to get 3 320 B/63,5 MB of archives.
+After this operation, 234 MB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+```
+It did find the packages, and Firefox-ESR is installed! Now that I have the repository I'm going to remove Firefox again and try to re-apply the state.
+
+`$ miljo@UbuntuDesktop:~$ sudo apt autoremove --purge firefox-esr`
+
+And running the state on Debian:
+
+```bash
+pinokkio@debian:~$ sudo salt '*' state.apply Starterpack
+UbuntuDesktop:
+----------
+          ID: firefox-esr
+    Function: pkg.installed
+      Result: True
+     Comment: The following packages were installed/updated: firefox-esr
+     Started: 03:19:01.197734
+    Duration: 13876.228 ms
+     Changes:   
+              ----------
+              firefox-esr:
+                  ----------
+                  new:
+                      102.6.0esr+build1-0ubuntu0.22.04.1
+                  old:
+              xul-ext-ubufox:
+                  ----------
+                  new:
+                      3.4-0ubuntu1.17.10.1
+                  old:
+----------
+          ID: webext-ublock-origin-firefox
+    Function: pkg.installed
+      Result: True
+     Comment: All specified packages are already installed
+     Started: 03:19:15.079590
+    Duration: 1818.906 ms
+     Changes:   
+----------
+          ID: /etc/firefox-esr/firefox-esr.js
+    Function: file.managed
+      Result: True
+     Comment: File /etc/firefox-esr/firefox-esr.js updated
+     Started: 03:19:16.900251
+    Duration: 25.69 ms
+     Changes:   
+              ----------
+              diff:
+                  New file
+              mode:
+                  0644
+----------
+          ID: /home/discord-0.0.22.deb
+    Function: file.managed
+      Result: True
+     Comment: File /home/discord-0.0.22.deb is in the correct state
+     Started: 03:19:16.926077
+    Duration: 634.889 ms
+     Changes:   
+----------
+          ID: discord_install
+    Function: pkg.installed
+      Result: True
+     Comment: All specified packages are already installed
+     Started: 03:19:17.561121
+    Duration: 9.612 ms
+     Changes:   
+
+Summary for UbuntuDesktop
+------------
+Succeeded: 5 (changed=2)
+Failed:    0
+------------
+Total states run:     5
+Total run time:  16.365 s
+pinokkio@debian:~$ 
+```
+All states succeeded this time! Now back to Ubuntu to see if everything is working correctly:
+
+![kuva](https://user-images.githubusercontent.com/112076418/206882352-df8748f7-68de-47e8-bc57-6fbf20742f99.png)
+
+Discord is installed and Firefox is installed with uBlock. But homepage is not set to google. I went on to /etc/firefox-esr/ folder where the configuration file is to see whats happening:
+```bash
+miljo@UbuntuDesktop:~$ cd /etc/firefox-esr/
+miljo@UbuntuDesktop:/etc/firefox-esr$ ls
+firefox-esr.js  syspref.js
+miljo@UbuntuDesktop:/etc/firefox-esr$ 
+```
+My firefox-esr.js file is there, but there is also a syspref.js file which looks like Ubuntus own version of the file(?) \
+My first instict was to remove syspref.js and rename firefox-esr.js to syspref.js to see if it has any effect:
+
+```bash
+miljo@UbuntuDesktop:/etc/firefox-esr$ sudo mv firefox-esr.js syspref.js
+miljo@UbuntuDesktop:/etc/firefox-esr$ ls
+syspref.js
+```
+Then I tried opening Firefox again and: 
+
+![kuva](https://user-images.githubusercontent.com/112076418/206882544-49a80976-2de7-4849-9d96-f3a8523897a9.png)
+
+Voilá! Homepage set to google. Next thing I had to do was to correct the Debian masters init.sls file so that it adds a file called syspref.js instead of firefox-esr.js if the state is being applied to Ubuntu, and also to add the mozillaPPA repository.
+
+### 
 
 
 
