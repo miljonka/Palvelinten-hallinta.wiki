@@ -569,7 +569,7 @@ Voilá! Homepage set to google. Next thing I had to do was to correct the Debian
 
 ```bash
 miljo@UbuntuDesktop:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-origin-firefox discord
-sudo add-apt-repository --remove ppa:mozillateam/ppa
+miljo@UbuntuDesktop:~$ sudo add-apt-repository --remove ppa:mozillateam/ppa
 ```
 
 
