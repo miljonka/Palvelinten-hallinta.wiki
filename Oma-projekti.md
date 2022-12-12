@@ -637,7 +637,8 @@ Everything is working as they should. Firefox-ESR installed with uBlock and home
 
 After tidiying up the init.sls and adding most of the packages together, final look after running Starterpack is:
 
-![kuva](https://user-images.githubusercontent.com/112076418/207123425-67954c07-bb50-4398-850a-6834160fe217.png)
+![kuva](https://user-images.githubusercontent.com/112076418/207172230-59aa3c7e-0255-4858-839c-22d6cbf24551.png)
+
 
 
 ### Finished project ready to be distributed all over the world can be found [here](https://github.com/miljonka/miniproject).
@@ -645,7 +646,58 @@ After tidiying up the init.sls and adding most of the packages together, final l
 ***
 EDIT: \
 As a bonus after finding some more time to do this project, I added Flameshot screenshot application to the Starterpack.
-It was available to download and install from apt packages.
+It was available to download and install from apt packages. ( $ sudo apt install flameshot ) 
+
+![kuva](https://user-images.githubusercontent.com/112076418/207182252-6b474966-4dc8-48a0-aeef-a2459a78f932.png)
+
+I also did some more tests on Vagrant Ubuntu VMs and to run add-apt-repository command, software-properties-common package was needed, so I added that aswell.
+
+Final init.sls file for this project looks like this:
+
+```bash
+{% set filename = 'firefox-esr.js' %}
+
+{% if grains['os'] == 'Ubuntu' %}
+
+software-properties-common:
+  pkg.installed
+
+get_repo:
+  cmd.run:
+    - name: sudo add-apt-repository -y ppa:mozillateam/ppa
+    - creates: /etc/apt/sources.list.d/mozillateam-ubuntu-ppa-jammy.list
+
+#install_firefox_esr:
+#  pkgrepo.managed:
+#    - name: ppa:mozillateam/ppa
+#    - dist: precise
+#    - file: /etc/apt/sources.list.d/mozillateam.list
+
+{% set filename = 'syspref.js' %}
+
+{% endif %}
+
+firefoxNstuff:
+  pkg.installed:
+    - pkgs:
+      - firefox-esr
+      - webext-ublock-origin-firefox
+      - flameshot
+
+/etc/firefox-esr/{{filename}}:
+  file.managed:
+- source: salt://Starterpack/firefox-esr.js
+
+/home/discord-0.0.22.deb:
+  file.managed:
+    - source: salt://Starterpack/discord-0.0.22.deb
+
+discord_install:
+  pkg.installed:
+    - sources:
+      - discord: /home/discord-0.0.22.deb
+
+```
 
 
 
