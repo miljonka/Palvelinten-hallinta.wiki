@@ -635,50 +635,19 @@ Everything is working as they should. Firefox-ESR installed with uBlock and home
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206913903-5d0eaf6f-f9aa-4113-9af6-3f30c4902864.png)
 
-The final look of the init.sls is:
-```bash
-{% set filename = 'firefox-esr.js' %}
+After tidiying up the init.sls and adding most of the packages together, final look after running Starterpack is:
 
-{% if grains['os'] == 'Ubuntu' %}
+![kuva](https://user-images.githubusercontent.com/112076418/207123425-67954c07-bb50-4398-850a-6834160fe217.png)
 
-get_repo:
-  cmd.run:
-    - name: sudo add-apt-repository -y ppa:mozillateam/ppa
-    - creates: /etc/apt/sources.list.d/mozillateam-ubuntu-ppa-jammy.list
-
-#install_firefox_esr:
-#  pkgrepo.managed:
-#    - name: ppa:mozillateam/ppa
-#    - dist: precise
-#    - file: /etc/apt/sources.list.d/mozillateam.list
-
-{% set filename = 'syspref.js' %}
-
-{% endif %}
-
-firefox-esr:
-  pkg.installed
-
-webext-ublock-origin-firefox:
-  pkg.installed
-
-/etc/firefox-esr/{{filename}}:
-  file.managed:
-    - source: salt://Starterpack/firefox-esr.js
-
-/home/discord-0.0.22.deb:
-  file.managed:
-    - source: salt://Starterpack/discord-0.0.22.deb
-
-discord_install:
-  pkg.installed:
-    - sources:
-      - discord: /home/discord-0.0.22.deb
-```
 
 ### Finished project ready to be distributed all over the world can be found [here](https://github.com/miljonka/miniproject).
 
 ***
+EDIT: \
+As a bonus after finding some more time to do this project, I added Flameshot screenshot application to the Starterpack.
+It was available to download and install from apt packages.
+
+
 
 ### Sources
 
