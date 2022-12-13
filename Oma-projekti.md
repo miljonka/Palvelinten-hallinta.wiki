@@ -650,9 +650,9 @@ It was available to download and install from apt packages. ( $ sudo apt install
 
 ![kuva](https://user-images.githubusercontent.com/112076418/207182252-6b474966-4dc8-48a0-aeef-a2459a78f932.png)
 
-I also did some more tests on Vagrant Ubuntu VMs and to run add-apt-repository command, software-properties-common package was needed, so I added that aswell.
+I also did some more tests on Vagrant Ubuntu VMs. To run "add-apt-repository" command for the mozillarepo, software-properties-common package was needed, so I added that aswell to the init.sls file.
 
-Final init.sls file for this project looks like this:
+Final init.sls file for this project looked like this:
 
 ```bash
 {% set filename = 'firefox-esr.js' %}
