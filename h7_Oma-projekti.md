@@ -635,7 +635,7 @@ Everything is working as they should. Firefox-ESR installed with uBlock and home
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206913903-5d0eaf6f-f9aa-4113-9af6-3f30c4902864.png)
 
-After tidiying up the init.sls and adding most of the packages together, final look after running Starterpack is:
+After tidying up the init.sls and adding most of the packages together, final look after running Starterpack is:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/207172230-59aa3c7e-0255-4858-839c-22d6cbf24551.png)
 
