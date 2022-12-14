@@ -1,6 +1,6 @@
 EDIT: [My project ](https://github.com/miljonka/miniproject).
 
-My idea for the project was to come up with a [Salt](https://saltproject.io/) state that gives you good starter-pack of applications for everyday life. I knew that time was limited, so I chose to start with **Firefox-ESR**, **uBlock** and **Discord**. Im using these applications everyday for studying, working and during my free time, and would wish that every computer in the world would have them installed by default. 
+My idea for the project was to come up with a [Salt](https://saltproject.io/) module that gives you good starter-pack of applications for everyday life. I knew that time was limited, so I chose to start with **Firefox-ESR**, **uBlock** and **Discord**. Im using these applications everyday for studying, working and during my free time, and would wish that every computer in the world would have them installed by default. 
 
 Im doing and testing this project with Debian 11, and Ubuntu 22.04.1 LTS.
 
@@ -651,7 +651,7 @@ It was available to download and install from apt packages. ( $ sudo apt install
 
 ![kuva](https://user-images.githubusercontent.com/112076418/207182252-6b474966-4dc8-48a0-aeef-a2459a78f932.png)
 
-I also did some more tests on Vagrant Ubuntu VMs. To run "add-apt-repository" command for the mozillarepo, software-properties-common package was needed, so I added that aswell to the init.sls file.
+I also did some more tests on Vagrant Ubuntu VMs. To run the "add-apt-repository" command for the mozillarepo, software-properties-common package was needed, so I added that aswell to the init.sls file.
 
 Final init.sls file for this project looked like this:
 
@@ -687,7 +687,7 @@ firefoxNstuff:
 
 /etc/firefox-esr/{{filename}}:
   file.managed:
-- source: salt://Starterpack/firefox-esr.js
+    - source: salt://Starterpack/firefox-esr.js
 
 /home/discord-0.0.22.deb:
   file.managed:
