@@ -632,7 +632,7 @@ View on Ubuntu:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206911834-85c1e97d-3cf8-4108-8b13-aace1f5f8213.png)
 
-Everything is working as they should. Firefox-ESR installed with uBlock and homepage set to google and Discord installed! The only problem with my solution is that everytime I apply the state, it executes the get_repo command. Thats why I'll have to edit the init.sls file one more time. Reading abit about [execution of arbitary commands](https://docs.saltproject.io/en/latest/ref/states/all/salt.states.cmd.html), I think I found a solution. I used " - creates: " so that the command under "get_repo:" only gets run if there is no such file to be found:
+Everything is working as it should. Firefox-ESR installed with uBlock and homepage set to google and Discord installed! The only problem with my solution is that everytime I apply the state, it executes the get_repo command. Thats why I'll have to edit the init.sls file one more time. Reading abit about [execution of arbitary commands](https://docs.saltproject.io/en/latest/ref/states/all/salt.states.cmd.html), I think I found a solution. I used " - creates: " so that the command under "get_repo:" only gets run if there is no such file to be found:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206913903-5d0eaf6f-f9aa-4113-9af6-3f30c4902864.png)
 
