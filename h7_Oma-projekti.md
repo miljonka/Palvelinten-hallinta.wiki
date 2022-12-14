@@ -620,6 +620,7 @@ Last test (hopefully) is to remove everything once again, apply the state and se
 miljo@UbuntuDesktop:~$ sudo apt-get autoremove --purge -y firefox-esr webext-ublock-origin-firefox discord
 miljo@UbuntuDesktop:~$ sudo add-apt-repository --remove ppa:mozillateam/ppa
 ```
+Before applying the state:
 
 ![kuva](https://user-images.githubusercontent.com/112076418/206911776-f64f1cf3-a194-4e65-91ca-19b05a3e3c47.png)
 
