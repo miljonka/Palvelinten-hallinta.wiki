@@ -642,7 +642,7 @@ After tidying up the init.sls and adding most of the packages together, final lo
 
 
 
-### Finished project ready to be distributed all over the world can be found [here](https://github.com/miljonka/miniproject).
+### Finished project can be found [here](https://github.com/miljonka/miniproject).
 
 ***
 EDIT: \
