@@ -248,7 +248,7 @@ pinokkio@debian:~$ ls /home
 discord-0.0.22.deb  pinokkio
 pinokkio@debian:~$ sudo mv /home/discord-0.0.22.deb /srv/salt/Starterpack/
 ```
-Next up, creating a state that creates discord.deb file to /home directory. Back to editing init.sls
+Next up, creating a state that creates discord.deb file to /home directory and installs Discord from there. Back to editing init.sls
 ```bash
 pinokkio@debian:~$ cd /srv/salt/Starterpack/
 pinokkio@debian:/srv/salt/Starterpack$ sudoedit init.sls
